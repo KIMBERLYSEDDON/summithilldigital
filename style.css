@@ -108,24 +108,25 @@ section { position: relative; padding: 84px 0; }
 
 /* Section accents (match each section's background) */
 .hero      { --accent: #b4531f; --accent-dark: #8f3f14; --accent-soft: #fbe6d9; } /* sunrise orange */
-#about     { --accent: #b4531f; --accent-dark: #8f3f14; --accent-soft: #fbe6d9; } /* warm sunrise */
-#work      { --accent: #b4531f; --accent-dark: #8f3f14; --accent-soft: #fbe6d9; } /* warm sunrise */
-#kind-words { --accent: #b4531f; --accent-dark: #8f3f14; --accent-soft: #fbe6d9; } /* warm sunrise */
+#about     { --accent: #5a55a6; --accent-dark: #433f85; --accent-soft: #e3e2f4; } /* periwinkle */
+#work      { --accent: #b4531f; --accent-dark: #8f3f14; --accent-soft: #fbe6d9; } /* warm sunrise (teams page) */
+#kind-words { --accent: #5a55a6; --accent-dark: #433f85; --accent-soft: #e3e2f4; } /* periwinkle */
 #teams     { --accent: #4a4f9e; --accent-dark: #383c7e; --accent-soft: #e1e2f4; } /* indigo */
 #faq       { --accent: #352a66; --accent-dark: #271f4f; --accent-soft: #e3def3; } /* dusk purple */
 #levels    { --accent: #2d6a4f; --accent-dark: #1f4e39; --accent-soft: #dcebe3; } /* forest green */
-#problems  { --accent: #2a6ba8; --accent-dark: #1d4f7e; --accent-soft: #dbe8f5; } /* sky blue */
+#demos     { --accent: #2a6ba8; --accent-dark: #1d4f7e; --accent-soft: #dbe8f5; } /* sky blue */
 #process   { --accent: #6b5ba8; --accent-dark: #51438a; --accent-soft: #e8e3f5; } /* twilight purple */
 #pricing   { --accent: #352a66; --accent-dark: #271f4f; --accent-soft: #e3def3; } /* dusk purple */
 .cta       { --accent: #5b4a99; --accent-dark: #453778; --accent-soft: #e6e1f4; } /* night purple */
 
 .hero { padding: 96px 0 84px; background: linear-gradient(180deg, rgba(255, 227, 209, var(--veil-hero)) 0%, rgba(255, 210, 176, var(--veil-hero)) 45%, rgba(247, 241, 223, var(--veil)) 100%); }
 #levels { background: linear-gradient(180deg, rgba(247, 241, 223, var(--veil)) 0%, rgba(220, 231, 223, var(--veil)) 50%, rgba(233, 240, 234, var(--veil)) 100%); }
-#problems { background: linear-gradient(180deg, rgba(233, 240, 234, var(--veil)) 0%, rgba(234, 243, 251, var(--veil)) 100%); }
 #process { background: linear-gradient(180deg, rgba(228, 230, 247, var(--veil)) 0%, rgba(201, 195, 230, .72) 100%); }
-#about { background: rgba(247, 241, 223, var(--veil)); }
+/* Home page order: hero > levels > demos > about > kind-words > process > faq > contact */
+#demos { background: linear-gradient(180deg, rgba(233, 240, 234, var(--veil)) 0%, rgba(234, 243, 251, var(--veil)) 100%); }
+#about { background: linear-gradient(180deg, rgba(234, 243, 251, var(--veil)) 0%, rgba(228, 230, 247, var(--veil)) 100%); }
 #work { background: rgba(247, 241, 223, var(--veil)); padding-top: 24px; }
-#kind-words { background: rgba(247, 241, 223, var(--veil)); padding-top: 24px; }
+#kind-words { background: rgba(228, 230, 247, var(--veil)); padding-top: 24px; }
 #teams { background: linear-gradient(180deg, rgba(234, 243, 251, var(--veil)) 0%, rgba(228, 230, 247, var(--veil)) 100%); }
 #faq { background: linear-gradient(180deg, rgba(201, 195, 230, .72) 0%, rgba(140, 123, 181, var(--veil-dusk)) 55%, rgba(74, 74, 138, var(--veil-dusk)) 100%); }
 .cta { text-align: center; padding: 100px 0; background: linear-gradient(180deg, rgba(74, 74, 138, var(--veil-dusk)) 0%, rgba(43, 46, 92, var(--veil-dusk)) 55%, rgba(20, 23, 58, .7) 100%); }
@@ -270,6 +271,20 @@ select:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft
 .card-link { margin-top: auto; padding-top: 22px; font-weight: 750; color: var(--accent-dark); }
 .card-link:hover { text-decoration: underline; }
 
+/* ---------- Demos ---------- */
+#demos .section-head a { color: var(--accent-dark); font-weight: 700; text-decoration: underline; }
+.demo-link { transition: transform .18s ease, box-shadow .18s ease; }
+.demo-link:hover { transform: translateY(-4px); }
+.demo-link h3 { letter-spacing: -0.03em; }
+@media (prefers-reduced-motion: reduce) { .demo-link { transition: none; } }
+
+/* ---------- Process strip ---------- */
+.process-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0; margin: 0; list-style: none; }
+.process-strip li { padding: 24px; background: rgba(255, 255, 255, .92); box-shadow: var(--shadow-sm); }
+.process-strip .num { width: 40px; height: 40px; margin-bottom: 14px; }
+.process-strip h3 { font-size: 1.2rem; letter-spacing: -0.03em; margin-bottom: 6px; }
+.process-strip p { margin: 0; color: var(--muted); font-size: .95rem; }
+
 /* ---------- Teams ---------- */
 #teams .panel .tag { margin-bottom: 16px; }
 #teams .panel .btn { margin-top: 10px; }
@@ -319,6 +334,7 @@ footer { padding: 34px 0; background: var(--navy); color: #d6d4ec; font-size: .9
     .hero-grid, .split, .pricing, .about-grid { grid-template-columns: 1fr; }
     .about-photo { max-width: 360px; }
     .work-grid { grid-template-columns: 1fr; }
+    .process-strip { grid-template-columns: 1fr 1fr; }
     .cards { grid-template-columns: 1fr; }
     .section-head { display: block; }
     .section-head p { margin-top: 14px; }
@@ -328,7 +344,7 @@ footer { padding: 34px 0; background: var(--navy); color: #d6d4ec; font-size: .9
 @media (max-width: 560px) {
     .container { width: min(var(--max), calc(100% - 28px)); }
     .hero { padding-top: 54px; }
-    .proof-row, .workflow-grid, .quotes { grid-template-columns: 1fr; }
+    .proof-row, .workflow-grid, .quotes, .process-strip { grid-template-columns: 1fr; }
     .pricing, .panel, .cta-box, .faq-box { padding: 28px 20px; }
     .about-facts { grid-template-columns: 1fr; }
     .hero-actions .btn { white-space: normal; text-align: center; }

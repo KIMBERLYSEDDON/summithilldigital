@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo: Instant Quote Calculator | Summit Hill Digital</title>
+  <meta name="description" content="Demo by Summit Hill Digital: an instant quote calculator that answers 'how much?' 24/7 and captures the lead." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="stylesheet" href="../demo.css" />
+  <style>
+    body { --brand: #1f7a6d; --brand-dark: #145449; --brand-soft: #dcf1ec; --bg: #f5faf8; }
+
+    .quote-layout { display: grid; grid-template-columns: 1.25fr .9fr; gap: 28px; align-items: start; }
+    .quote-form h2, .summary h2 { margin: 0 0 18px; font-size: 1.4rem; color: var(--brand-dark); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+
+    .summary { position: sticky; top: 20px; }
+    .estimate-label { font-weight: 700; color: #5c6663; margin: 0; }
+    .estimate { font-size: clamp(2.4rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -0.03em; color: var(--brand-dark); line-height: 1.1; margin: 4px 0; }
+    .estimate small { font-size: 1rem; font-weight: 600; color: #5c6663; letter-spacing: 0; }
+    .savings { display: inline-block; margin: 8px 0 4px; padding: 4px 12px; border-radius: 999px; background: #fff3c4; color: #6b5300; font-weight: 700; font-size: .9rem; }
+    .savings[hidden] { display: none; }
+    .breakdown { list-style: none; padding: 0; margin: 18px 0; border-top: 1px solid #e3ebe8; }
+    .breakdown li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e3ebe8; font-size: .93rem; }
+    .breakdown li span:first-child { color: #5c6663; }
+    .fine-print { font-size: .82rem; color: #6b706d; margin: 10px 0 0; }
+
+    .lead-form { margin-top: 18px; padding-top: 18px; border-top: 2px dashed #cfe3dd; }
+    .lead-form[hidden], .sent[hidden] { display: none; }
+    .sent { margin-top: 18px; padding: 18px; border-radius: 14px; background: var(--brand-soft); }
+    .sent h3 { margin: 0 0 6px; color: var(--brand-dark); }
+    .sent p { margin: 0 0 8px; font-size: .94rem; }
+    .note { font-size: .9rem; color: #5c6663; margin: -6px 0 16px; }
+    .note[hidden] { display: none; }
+
+    @media (max-width: 860px) {
+      .quote-layout { grid-template-columns: 1fr; }
+      .summary { position: static; }
+    }
+    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="wrap">
+      <span>✨ <strong>Demo:</strong> a fictional cleaning company showing an instant quote calculator, built by Summit Hill Digital.</span>
+      <span class="banner-links">
+        <a href="../">All demos</a>
+        <a class="banner-cta" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Want this? Book a free chat</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="biz-header">
+    <div class="wrap">
+      <a class="biz-name" href="#top">Fresh Nest Cleaning Co.</a>
+      <nav class="biz-nav" aria-label="Cleaning company navigation">
+        <a href="#quote">Instant quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="biz-hero">
+      <div class="wrap">
+        <h1>Your home, spotless. Get your price in 30 seconds.</h1>
+        <p>No phone tag, no waiting for a callback. Pick your options and see your estimate instantly.</p>
+      </div>
+    </section>
+
+    <section id="quote">
+      <div class="wrap quote-layout">
+        <form class="card quote-form" id="quote-form" novalidate>
+          <h2>Tell us about your home</h2>
+
+          <fieldset>
+            <legend>Type of cleaning</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="type" value="standard" checked><span>Standard</span></label>
+              <label class="choice"><input type="radio" name="type" value="deep"><span>Deep clean</span></label>
+              <label class="choice"><input type="radio" name="type" value="move"><span>Move in / out</span></label>
+            </div>
+          </fieldset>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="bedrooms">Bedrooms</label>
+              <select id="bedrooms" name="bedrooms">
+                <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bathrooms">Bathrooms</label>
+              <select id="bathrooms" name="bathrooms">
+                <option value="1">1</option><option value="1.5">1.5</option><option value="2" selected>2</option><option value="2.5">2.5</option><option value="3">3</option><option value="4">4+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sqft">Home size</label>
+            <select id="sqft" name="sqft">
+              <option value="1">Under 1,000 sq ft</option>
+              <option value="1.15" selected>1,000–1,999 sq ft</option>
+              <option value="1.3">2,000–2,999 sq ft</option>
+              <option value="1.5">3,000+ sq ft</option>
+            </select>
+          </div>
+
+          <fieldset id="frequency-set">
+            <legend>How often?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="frequency" value="0" data-label="One-time"><span>One-time</span></label>
+              <label class="choice"><input type="radio" name="frequency" value="0.10" data-label="Monthly"><span>Monthly <small>save 10%</small></span></label>
+              <label class="choice"><input type="radio" name="frequency" value="0.15" data-label="Every 2 weeks" checked><span>Every 2 weeks <small>save 15%</small></span></label>
+              <label class="choice"><input type="radio" name="frequency" value="0.20" data-label="Weekly"><span>Weekly <small>save 20%</small></span></label>
+            </div>
+          </fieldset>
+          <p class="note" id="move-note" hidden>Move in / out cleans are one-time visits, so recurring discounts don't apply.</p>
+
+          <fieldset>
+            <legend>Add-ons</legend>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="addon" value="35" data-label="Inside fridge"><span>Inside fridge <small>+$35</small></span></label>
+              <label class="choice"><input type="checkbox" name="addon" value="35" data-label="Inside oven"><span>Inside oven <small>+$35</small></span></label>
+              <label class="choice"><input type="checkbox" name="addon" value="45" data-label="Interior windows"><span>Interior windows <small>+$45</small></span></label>
+              <label class="choice"><input type="checkbox" name="addon" value="25" data-label="Laundry (wash + fold)"><span>Laundry <small>+$25</small></span></label>
+              <label class="choice"><input type="checkbox" name="addon" value="15" data-label="Pet hair treatment"><span>I have pets 🐾 <small>+$15</small></span></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="card summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Your estimate</h2>
+          <div aria-live="polite">
+            <p class="estimate-label" id="estimate-label">Every 2 weeks</p>
+            <p class="estimate" id="estimate">$0</p>
+            <span class="savings" id="savings" hidden></span>
+          </div>
+          <ul class="breakdown" id="breakdown"></ul>
+
+          <button class="btn" type="button" id="get-quote" style="width:100%">Email me this quote</button>
+
+          <form class="lead-form" id="lead-form" hidden novalidate>
+            <div class="field">
+              <label for="lead-name">Your name</label>
+              <input type="text" id="lead-name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="lead-email">Email</label>
+              <input type="email" id="lead-email" autocomplete="email" required>
+            </div>
+            <p class="error-msg" id="lead-error" role="alert"></p>
+            <button class="btn" type="submit" style="width:100%">Send my quote</button>
+          </form>
+
+          <div class="sent" id="sent" hidden tabindex="-1">
+            <h3>📬 Quote sent! (demo)</h3>
+            <p id="sent-text"></p>
+            <p><strong>Behind the scenes:</strong> the business gets a new-lead alert with every detail above, and a follow-up reminder is scheduled for 2 days from now if you haven't booked.</p>
+          </div>
+
+          <p class="fine-print">Sample pricing for demo purposes. In this demo nothing is actually sent.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="biz-footer">
+    <div class="wrap">
+      <span>Fresh Nest Cleaning Co. is a fictional business created for this demo.</span>
+      <span>Demo by <a href="../../">Summit Hill Digital</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    // ---------- Pricing rules: edit these to set up a new business ----------
+    var BASE = 60, PER_BEDROOM = 20, PER_BATHROOM = 25;
+    var TYPE = { standard: { mult: 1, label: 'Standard clean' }, deep: { mult: 1.6, label: 'Deep clean' }, move: { mult: 1.9, label: 'Move in / out clean' } };
+    var RANGE = 0.08;          // show ±8% so the estimate reads as a range
+    var HOURS_PER_DOLLAR = 1 / 55; // rough time estimate for a 2-person team
+
+    var form = document.getElementById('quote-form');
+    var $ = function (id) { return document.getElementById(id); };
+    var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+    var round5 = function (n) { return Math.round(n / 5) * 5; };
+
+    function read() {
+      var type = form.querySelector('input[name="type"]:checked').value;
+      var freqInput = form.querySelector('input[name="frequency"]:checked');
+      var addons = Array.prototype.slice.call(form.querySelectorAll('input[name="addon"]:checked'));
+      return {
+        type: type,
+        bedrooms: parseFloat($('bedrooms').value),
+        bathrooms: parseFloat($('bathrooms').value),
+        sqft: parseFloat($('sqft').value),
+        sqftLabel: $('sqft').selectedOptions[0].textContent,
+        discount: type === 'move' ? 0 : parseFloat(freqInput.value),
+        freqLabel: type === 'move' ? 'One-time' : freqInput.dataset.label,
+        addons: addons.map(function (a) { return { label: a.dataset.label, price: parseFloat(a.value) }; })
+      };
+    }
+
+    function calc(o) {
+      var clean = (BASE + o.bedrooms * PER_BEDROOM + o.bathrooms * PER_BATHROOM) * o.sqft * TYPE[o.type].mult;
+      var addonTotal = o.addons.reduce(function (n, a) { return n + a.price; }, 0);
+      var full = clean + addonTotal;
+      var total = full * (1 - o.discount);
+      return { clean: clean, addonTotal: addonTotal, full: full, total: total, low: round5(total * (1 - RANGE)), high: round5(total * (1 + RANGE)) };
+    }
+
+    var latest = null;
+    function render() {
+      var o = read(), p = calc(o);
+      latest = { o: o, p: p };
+
+      // Move-out cleans are one-time only
+      var isMove = o.type === 'move';
+      $('frequency-set').disabled = isMove;
+      $('frequency-set').style.opacity = isMove ? .45 : 1;
+      $('move-note').hidden = !isMove;
+
+      $('estimate-label').textContent = o.freqLabel === 'One-time' ? 'One-time visit' : 'Recurring: ' + o.freqLabel.toLowerCase();
+      $('estimate').innerHTML = money(p.low) + '–' + money(p.high) + ' <small>per visit</small>';
+
+      var saved = p.full - p.total;
+      $('savings').hidden = saved < 1;
+      $('savings').textContent = 'You save about ' + money(saved) + ' per visit 🎉';
+
+      var hrs = Math.max(1.5, Math.round(p.total * HOURS_PER_DOLLAR * 2) / 2);
+      var rows = [
+        [TYPE[o.type].label, money(p.clean)],
+        ['Home', o.bedrooms + ' bed · ' + o.bathrooms + ' bath · ' + o.sqftLabel]
+      ];
+      o.addons.forEach(function (a) { rows.push([a.label, '+' + money(a.price)]); });
+      if (o.discount) rows.push([o.freqLabel + ' discount', '−' + Math.round(o.discount * 100) + '%']);
+      rows.push(['Estimated time', 'About ' + hrs + ' hrs, 2-person team']);
+      $('breakdown').innerHTML = '';
+      rows.forEach(function (r) {
+        var li = document.createElement('li');
+        var a = document.createElement('span'); a.textContent = r[0];
+        var b = document.createElement('span'); b.textContent = r[1];
+        li.appendChild(a); li.appendChild(b);
+        $('breakdown').appendChild(li);
+      });
+    }
+
+    form.addEventListener('change', render);
+    render();
+
+    // ---------- Lead capture ----------
+    $('get-quote').addEventListener('click', function () {
+      $('lead-form').hidden = false;
+      $('get-quote').hidden = true;
+      $('lead-name').focus();
+    });
+
+    $('lead-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('lead-name').value.trim();
+      var email = $('lead-email').value.trim();
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        $('lead-error').textContent = 'Please add your name and a valid email.';
+        return;
+      }
+      $('lead-error').textContent = '';
+      $('lead-form').hidden = true;
+      $('sent-text').textContent = 'Thanks, ' + name.split(' ')[0] + '! In a live site, ' + email + ' would get this estimate (' +
+        money(latest.p.low) + '–' + money(latest.p.high) + ', ' + latest.o.freqLabel.toLowerCase() + ') right away, with a link to book.';
+      $('sent').hidden = false;
+      $('sent').focus();
+    });
+  })();
+  </script>
+</body>
+</html>

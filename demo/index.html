@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demos: Website Tools for Small Businesses | Summit Hill Digital</title>
+  <meta name="description" content="Try live demos of website tools for small businesses: a chat assistant that answers hours and menu questions, an instant quote calculator, and a smart intake form with automatic replies." />
+  <link rel="canonical" href="https://www.summithilldigital.com/demo/" />
+  <meta property="og:title" content="Live demos | Summit Hill Digital" />
+  <meta property="og:description" content="Click around real, working examples of tools that answer customer questions and capture leads 24/7." />
+  <meta property="og:image" content="https://www.summithilldigital.com/assets/landscape-bg.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./demo.css" />
+  <style>
+    body { --brand: #b4531f; --brand-dark: #8f3f14; --brand-soft: #fbe6d9; --bg: #fbf7f1; }
+    .shd-header { padding: 18px 0; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+    .shd-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .shd-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; color: #15211f; }
+    .shd-logo img { width: 48px; height: auto; }
+    .demos-hero { padding: 64px 0 36px; }
+    .demos-hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.045em; margin: 0 0 16px; color: #15211f; max-width: 780px; }
+    .demos-hero p { font-size: 1.15rem; color: #4a5a55; max-width: 640px; margin: 0; }
+    .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .demo-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-top: 6px solid var(--c); transition: transform .2s ease, box-shadow .2s ease; }
+    .demo-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.12); }
+    .demo-card .emoji { font-size: 2.4rem; }
+    .demo-card .biz { font-size: .85rem; font-weight: 700; color: var(--c); margin-top: 10px; }
+    .demo-card h2 { font-size: 1.45rem; margin: 4px 0 10px; letter-spacing: -0.02em; }
+    .demo-card p { color: #55605c; margin: 0 0 16px; }
+    .demo-card ul { margin: 0 0 20px; padding-left: 18px; color: #55605c; font-size: .94rem; }
+    .demo-card .go { margin-top: auto; font-weight: 800; color: var(--c); }
+    .cta-strip { margin-top: 56px; padding: 36px; text-align: center; }
+    .cta-strip h2 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -0.03em; }
+    .cta-strip p { margin: 0 auto 20px; color: #55605c; max-width: 560px; }
+    @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .demo-card { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="shd-header">
+    <div class="wrap">
+      <a class="shd-logo" href="../"><img src="../assets/site-header-logo.png" alt="" width="48" height="48"> Summit Hill Digital</a>
+      <a class="btn" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Book a free chat</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="demos-hero">
+      <h1>See it in action. Click around, it all works.</h1>
+      <p>These are working demos for three made-up small businesses. Each one answers customer questions or captures leads automatically, even at 11pm when you're off the clock.</p>
+    </section>
+
+    <section class="demo-grid" aria-label="Demos">
+      <a class="card demo-card" href="./chat/" style="--c:#8a4b2a">
+        <span class="emoji" aria-hidden="true">💬</span>
+        <span class="biz">Bakery</span>
+        <h2>Chat assistant</h2>
+        <p>Instantly answers the questions you get every day, like “are you open right now?”</p>
+        <ul><li>Live open / closed status</li><li>Hours, menu, custom orders, allergies</li><li>No AI subscription needed</li></ul>
+        <span class="go">Try the chat →</span>
+      </a>
+      <a class="card demo-card" href="./quote/" style="--c:#1f7a6d">
+        <span class="emoji" aria-hidden="true">🧮</span>
+        <span class="biz">House cleaning</span>
+        <h2>Instant quote calculator</h2>
+        <p>Answers “how much?” on the spot, then captures the lead so you can follow up.</p>
+        <ul><li>Price updates as they click</li><li>Recurring discounts and add-ons</li><li>“Email me this quote” lead capture</li></ul>
+        <span class="go">Get a quote →</span>
+      </a>
+      <a class="card demo-card" href="./intake/" style="--c:#6a4bc4">
+        <span class="emoji" aria-hidden="true">🐾</span>
+        <span class="biz">Mobile dog groomer</span>
+        <h2>Smart intake + auto-reply</h2>
+        <p>A friendly step-by-step form that sends an instant reply and hands you a tidy, flagged summary.</p>
+        <ul><li>Personalized confirmation email</li><li>Owner summary with auto-flags</li><li>No missed details or copy-paste</li></ul>
+        <span class="go">Request a groom →</span>
+      </a>
+    </section>
+
+    <section class="card cta-strip">
+      <h2>Want one of these on your site?</h2>
+      <p>Every business is different, so I'll set it up around your hours, services and prices. Let's talk about what would save you the most time.</p>
+      <a class="btn" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Book a free 15-minute chat</a>
+    </section>
+  </main>
+
+  <footer class="biz-footer" style="background:#14173a">
+    <div class="wrap">
+      <span>© Summit Hill Digital. All businesses in these demos are fictional.</span>
+      <span><a href="../">Back to Summit Hill Digital</a></span>
+    </div>
+  </footer>
+</body>
+</html>

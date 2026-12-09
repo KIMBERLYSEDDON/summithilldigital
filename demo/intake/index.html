@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo: Smart Intake Form + Auto-Reply | Summit Hill Digital</title>
+  <meta name="description" content="Demo by Summit Hill Digital: a step-by-step intake form that sends the customer an instant reply and gives the owner a tidy, flagged lead summary." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="stylesheet" href="../demo.css" />
+  <style>
+    body { --brand: #6a4bc4; --brand-dark: #47308f; --brand-soft: #ece6fb; --bg: #f8f6fe; }
+
+    .intake { max-width: 760px; }
+    .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; counter-reset: step; }
+    .progress li { counter-increment: step; font-size: .85rem; font-weight: 700; color: #8c86a3; padding-top: 10px; border-top: 5px solid #e2dcf3; }
+    .progress li::before { content: counter(step) ". "; }
+    .progress li.done, .progress li.current { border-top-color: var(--brand); color: var(--brand-dark); }
+    .step[hidden] { display: none; }
+    .step h2 { margin: 0 0 4px; color: var(--brand-dark); font-size: 1.5rem; }
+    .step h2:focus { outline: none; }
+    .step-sub { margin: 0 0 22px; color: #6b6580; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+    .step-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
+    .step-nav .spacer { flex: 1; }
+    .running-total { margin: 4px 0 18px; padding: 12px 16px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-dark); font-weight: 700; }
+
+    /* ---------- Results ---------- */
+    .results[hidden] { display: none; }
+    .results-head { text-align: center; max-width: 720px; margin: 0 auto 26px; }
+    .results-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--brand-dark); margin: 0 0 8px; letter-spacing: -0.02em; }
+    .results-head h2:focus { outline: none; }
+    .results-head p { color: #5f5a70; margin: 0; }
+    .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .panel-label { display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+    .panel-label.customer { background: #dcf3e3; color: #17643a; }
+    .panel-label.owner { background: #fff0c2; color: #6b5300; }
+
+    .email { border: 1px solid #e4e0ef; border-radius: 14px; overflow: hidden; background: #fff; }
+    .email-meta { padding: 14px 18px; background: #faf9fd; border-bottom: 1px solid #e4e0ef; font-size: .86rem; color: #5f5a70; }
+    .email-meta div { padding: 2px 0; }
+    .email-meta strong { color: #2a2540; }
+    .email-body { padding: 18px; font-size: .95rem; }
+    .email-body p { margin: 0 0 12px; }
+    .email-body ul { margin: 0 0 12px; padding-left: 20px; }
+
+    .lead-title { margin: 0 0 4px; font-size: 1.2rem; color: #2a2540; }
+    .lead-sub { margin: 0 0 14px; color: #6b6580; font-size: .9rem; }
+    .flags { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .flags li { padding: 10px 12px; border-radius: 10px; background: #fff7e0; border-left: 4px solid #e0a800; font-size: .9rem; }
+    .flags li.ok { background: #eaf7ee; border-left-color: #2e9b57; }
+    .lead-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .lead-table th { text-align: left; color: #6b6580; font-weight: 600; padding: 7px 10px 7px 0; vertical-align: top; width: 38%; }
+    .lead-table td { padding: 7px 0; border-bottom: 1px solid #eee9f8; }
+    .lead-table tr:first-child td, .lead-table tr:first-child th { border-top: 1px solid #eee9f8; }
+    .automations { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .automations span { padding: 5px 10px; border-radius: 999px; background: #eaf7ee; color: #17643a; font-size: .82rem; font-weight: 700; }
+    .restart { display: flex; justify-content: center; margin-top: 28px; }
+
+    @media (max-width: 860px) { .results-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } .progress li { font-size: 0; } .progress li::before { font-size: .85rem; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="wrap">
+      <span>✨ <strong>Demo:</strong> a fictional mobile dog groomer showing a smart intake form with instant replies, built by Summit Hill Digital.</span>
+      <span class="banner-links">
+        <a href="../">All demos</a>
+        <a class="banner-cta" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Want this? Book a free chat</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="biz-header">
+    <div class="wrap">
+      <a class="biz-name" href="#top">Sudsy Pup Mobile Grooming 🐾</a>
+      <nav class="biz-nav" aria-label="Groomer navigation">
+        <a href="#request">Request a groom</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="biz-hero">
+      <div class="wrap">
+        <h1>The grooming salon that comes to your driveway.</h1>
+        <p>Tell us about your pup and we'll get back to you with a time. It takes about a minute.</p>
+      </div>
+    </section>
+
+    <section id="request">
+      <div class="wrap">
+        <form class="card intake" id="intake" novalidate>
+          <ol class="progress" id="progress" aria-label="Form progress">
+            <li>Your dog</li><li>Service</li><li>When &amp; where</li><li>Your info</li>
+          </ol>
+
+          <!-- Step 1 -->
+          <div class="step" data-step="1">
+            <h2 tabindex="-1">Tell us about your dog</h2>
+            <p class="step-sub">So we can bring the right tools and book the right amount of time.</p>
+            <div class="two-col">
+              <div class="field"><label for="dog-name">Dog's name</label><input type="text" id="dog-name" name="dogName" required></div>
+              <div class="field"><label for="breed">Breed <span class="hint">(or best guess)</span></label><input type="text" id="breed" name="breed" placeholder="e.g. Goldendoodle"></div>
+            </div>
+            <fieldset data-required>
+              <legend>Size</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="size" value="small" data-label="Small (under 20 lb)"><span>Small <small>&lt;20 lb</small></span></label>
+                <label class="choice"><input type="radio" name="size" value="medium" data-label="Medium (20–50 lb)"><span>Medium <small>20–50 lb</small></span></label>
+                <label class="choice"><input type="radio" name="size" value="large" data-label="Large (50–90 lb)"><span>Large <small>50–90 lb</small></span></label>
+                <label class="choice"><input type="radio" name="size" value="xl" data-label="Extra large (90+ lb)"><span>XL <small>90+ lb</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset data-required>
+              <legend>Coat right now</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="coat" value="good" data-label="Well brushed"><span>Well brushed</span></label>
+                <label class="choice"><input type="radio" name="coat" value="tangled" data-label="A little tangled"><span>A little tangled</span></label>
+                <label class="choice"><input type="radio" name="coat" value="matted" data-label="Very matted"><span>Very matted</span></label>
+              </div>
+            </fieldset>
+            <fieldset data-required>
+              <legend>How do they feel about grooming?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="temperament" value="loves" data-label="Loves it"><span>Loves it 😄</span></label>
+                <label class="choice"><input type="radio" name="temperament" value="nervous" data-label="A bit nervous"><span>A bit nervous 😬</span></label>
+                <label class="choice"><input type="radio" name="temperament" value="anxious" data-label="Anxious, needs extra patience"><span>Needs extra patience 🫣</span></label>
+              </div>
+            </fieldset>
+            <div class="field"><label for="dog-notes">Anything else we should know? <span class="hint">(optional)</span></label><textarea id="dog-notes" name="notes" placeholder="Allergies, sensitive spots, senior dog…"></textarea></div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step" data-step="2" hidden>
+            <h2 tabindex="-1">Choose a service</h2>
+            <p class="step-sub">Prices are starting points and adjust for size and coat.</p>
+            <fieldset data-required>
+              <legend>Package</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="package" value="bath" data-label="Bath &amp; Brush" data-price="65" data-hours="1"><span>Bath &amp; Brush <small>from $65</small></span></label>
+                <label class="choice"><input type="radio" name="package" value="full" data-label="Full Groom" data-price="95" data-hours="1.5"><span>Full Groom <small>from $95</small></span></label>
+                <label class="choice"><input type="radio" name="package" value="puppy" data-label="Puppy Intro" data-price="50" data-hours="0.75"><span>Puppy Intro <small>$50, under 6 months</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Add-ons <span class="hint">(optional)</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="addon" value="15" data-label="Nail grind"><span>Nail grind <small>+$15</small></span></label>
+                <label class="choice"><input type="checkbox" name="addon" value="10" data-label="Teeth brushing"><span>Teeth brushing <small>+$10</small></span></label>
+                <label class="choice"><input type="checkbox" name="addon" value="25" data-label="De-shedding treatment"><span>De-shedding <small>+$25</small></span></label>
+                <label class="choice"><input type="checkbox" name="addon" value="8" data-label="Paw balm"><span>Paw balm <small>+$8</small></span></label>
+              </div>
+            </fieldset>
+            <div class="running-total" id="running-total" aria-live="polite">Pick a package to see your estimate.</div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step" data-step="3" hidden>
+            <h2 tabindex="-1">When and where?</h2>
+            <p class="step-sub">Our van has its own water and power. We just need a place to park.</p>
+            <fieldset data-required>
+              <legend>Which days work? <span class="hint">(pick all that apply)</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="days" value="Mon"><span>Mon</span></label>
+                <label class="choice"><input type="checkbox" name="days" value="Tue"><span>Tue</span></label>
+                <label class="choice"><input type="checkbox" name="days" value="Wed"><span>Wed</span></label>
+                <label class="choice"><input type="checkbox" name="days" value="Thu"><span>Thu</span></label>
+                <label class="choice"><input type="checkbox" name="days" value="Fri"><span>Fri</span></label>
+                <label class="choice"><input type="checkbox" name="days" value="Sat"><span>Sat</span></label>
+              </div>
+            </fieldset>
+            <fieldset data-required>
+              <legend>Time of day</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="window" value="morning" data-label="Morning (8–11am)"><span>Morning <small>8–11am</small></span></label>
+                <label class="choice"><input type="radio" name="window" value="midday" data-label="Midday (11am–2pm)"><span>Midday <small>11–2</small></span></label>
+                <label class="choice"><input type="radio" name="window" value="afternoon" data-label="Afternoon (2–5pm)"><span>Afternoon <small>2–5pm</small></span></label>
+              </div>
+            </fieldset>
+            <div class="field" style="max-width:220px"><label for="zip">ZIP code</label><input type="text" id="zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required data-pattern="^\d{5}$"></div>
+            <fieldset data-required>
+              <legend>Where can the van park?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="parking" value="driveway" data-label="Driveway"><span>Driveway</span></label>
+                <label class="choice"><input type="radio" name="parking" value="street" data-label="Street parking"><span>Street parking</span></label>
+                <label class="choice"><input type="radio" name="parking" value="unsure" data-label="Not sure"><span>Not sure</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step" data-step="4" hidden>
+            <h2 tabindex="-1">Last step: how do we reach you?</h2>
+            <p class="step-sub">We'll reply right away and confirm your time within 2 hours.</p>
+            <div class="two-col">
+              <div class="field"><label for="owner-name">Your name</label><input type="text" id="owner-name" name="ownerName" autocomplete="name" required></div>
+              <div class="field"><label for="owner-email">Email</label><input type="email" id="owner-email" name="email" autocomplete="email" required data-pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="owner-phone">Mobile <span class="hint">(optional, for text updates)</span></label><input type="tel" id="owner-phone" name="phone" autocomplete="tel"></div>
+              <div class="field"><label for="heard">How did you hear about us? <span class="hint">(optional)</span></label>
+                <select id="heard" name="heard"><option value="">Choose one</option><option>Google</option><option>Instagram</option><option>A neighbor</option><option>Saw the van</option><option>Other</option></select>
+              </div>
+            </div>
+          </div>
+
+          <p class="error-msg" id="step-error" role="alert"></p>
+          <div class="step-nav">
+            <button class="btn btn-ghost" type="button" id="back" hidden>← Back</button>
+            <span class="spacer"></span>
+            <button class="btn" type="button" id="next">Next →</button>
+            <button class="btn" type="submit" id="submit" hidden>Send request 🐾</button>
+          </div>
+        </form>
+
+        <!-- Results -->
+        <div class="results" id="results" hidden>
+          <div class="results-head">
+            <h2 tabindex="-1" id="results-title">Request sent! Here's what just happened automatically.</h2>
+            <p>In a live setup, both of these go out the second the form is submitted. No copy-pasting, no forgotten details. (This is a demo, so nothing was actually sent.)</p>
+          </div>
+          <div class="results-grid">
+            <section class="card" aria-labelledby="cust-label">
+              <span class="panel-label customer" id="cust-label">📧 The customer gets</span>
+              <div class="email">
+                <div class="email-meta" id="email-meta"></div>
+                <div class="email-body" id="email-body"></div>
+              </div>
+            </section>
+            <section class="card" aria-labelledby="owner-label">
+              <span class="panel-label owner" id="owner-label">📋 The owner gets</span>
+              <h3 class="lead-title" id="lead-title"></h3>
+              <p class="lead-sub" id="lead-sub"></p>
+              <ul class="flags" id="flags"></ul>
+              <table class="lead-table"><tbody id="lead-table"></tbody></table>
+              <div class="automations">
+                <span>✓ Added to lead tracker</span>
+                <span>✓ Calendar hold suggested</span>
+                <span>✓ Follow-up reminder in 24 hrs</span>
+              </div>
+            </section>
+          </div>
+          <div class="restart"><button class="btn btn-ghost" type="button" id="restart">↺ Try it again</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="biz-footer">
+    <div class="wrap">
+      <span>Sudsy Pup Mobile Grooming is a fictional business created for this demo.</span>
+      <span>Demo by <a href="../../">Summit Hill Digital</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    // ---------- Business rules: edit these to set up a new business ----------
+    var SIZE_MULT = { small: 1, medium: 1.2, large: 1.45, xl: 1.7 };
+    var SIZE_HOURS = { small: 0, medium: 0.25, large: 0.5, xl: 0.75 };
+    var MATTED_FEE = 30;
+
+    var form = document.getElementById('intake');
+    var steps = Array.prototype.slice.call(form.querySelectorAll('.step'));
+    var progress = Array.prototype.slice.call(document.querySelectorAll('#progress li'));
+    var $ = function (id) { return document.getElementById(id); };
+    var current = 0;
+
+    // ---------- Helpers ----------
+    function checked(name) { return form.querySelector('input[name="' + name + '"]:checked'); }
+    function checkedAll(name) { return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]:checked')); }
+    function val(id) { return $(id).value.trim(); }
+    function money(n) { return '$' + Math.round(n); }
+    function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+    function fmtHours(h) { var whole = Math.floor(h), mins = Math.round((h - whole) * 60); return (whole ? whole + ' hr' : '') + (mins ? ' ' + mins + ' min' : '') ; }
+
+    function estimate() {
+      var pkg = checked('package'), size = checked('size'), coat = checked('coat');
+      if (!pkg) return null;
+      var mult = size ? SIZE_MULT[size.value] : 1;
+      var base = parseFloat(pkg.dataset.price) * (pkg.value === 'puppy' ? 1 : mult);
+      var addons = checkedAll('addon');
+      var addonTotal = addons.reduce(function (n, a) { return n + parseFloat(a.value); }, 0);
+      var matted = coat && coat.value === 'matted' ? MATTED_FEE : 0;
+      var hours = parseFloat(pkg.dataset.hours) + (size ? SIZE_HOURS[size.value] : 0) + (matted ? 0.5 : 0) + (addons.length ? 0.25 : 0);
+      return { pkg: pkg, base: base, addons: addons, addonTotal: addonTotal, matted: matted, total: base + addonTotal + matted, hours: hours };
+    }
+
+    function updateRunningTotal() {
+      var e = estimate();
+      $('running-total').textContent = e
+        ? 'Estimated total: ' + money(e.total) + (e.matted ? ' (includes ' + money(e.matted) + ' dematting)' : '') + ' · about ' + fmtHours(e.hours)
+        : 'Pick a package to see your estimate.';
+    }
+    form.addEventListener('change', updateRunningTotal);
+
+    // ---------- Step navigation ----------
+    function showStep(i, focus) {
+      steps.forEach(function (s, n) { s.hidden = n !== i; });
+      progress.forEach(function (li, n) {
+        li.className = n < i ? 'done' : n === i ? 'current' : '';
+        if (n === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      $('back').hidden = i === 0;
+      $('next').hidden = i === steps.length - 1;
+      $('submit').hidden = i !== steps.length - 1;
+      $('step-error').textContent = '';
+      current = i;
+      if (focus) steps[i].querySelector('h2').focus();
+    }
+
+    function validate(step) {
+      var problems = [];
+      step.querySelectorAll('input[required], select[required]').forEach(function (el) {
+        var v = el.value.trim();
+        var bad = !v || (el.dataset.pattern && !new RegExp(el.dataset.pattern).test(v));
+        el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        if (bad) problems.push(step.querySelector('label[for="' + el.id + '"]').firstChild.textContent.trim());
+      });
+      step.querySelectorAll('fieldset[data-required]').forEach(function (fs) {
+        if (!fs.querySelector('input:checked')) problems.push(fs.querySelector('legend').firstChild.textContent.trim());
+      });
+      if (problems.length) {
+        $('step-error').textContent = 'Please fill in: ' + problems.map(function (p) { return p.replace(/[?.:]$/, ''); }).join(', ') + '.';
+        return false;
+      }
+      return true;
+    }
+
+    $('next').addEventListener('click', function () {
+      if (validate(steps[current])) showStep(current + 1, true);
+    });
+    $('back').addEventListener('click', function () { showStep(current - 1, true); });
+
+    // ---------- Submit: build the two automatic outputs ----------
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validate(steps[current])) return;
+
+      var dog = val('dog-name'), owner = val('owner-name'), first = owner.split(' ')[0];
+      var size = checked('size'), coat = checked('coat'), temp = checked('temperament');
+      var win = checked('window'), parking = checked('parking');
+      var days = checkedAll('days').map(function (d) { return d.value; });
+      var est = estimate();
+      var breed = val('breed') || 'Breed not given';
+      var addonNames = est.addons.map(function (a) { return a.dataset.label; });
+
+      // Customer email
+      $('email-meta').innerHTML =
+        '<div><strong>From:</strong> Sudsy Pup Mobile Grooming</div>' +
+        '<div><strong>To:</strong> ' + esc(val('owner-email')) + '</div>' +
+        '<div><strong>Subject:</strong> We got ' + esc(dog) + '\'s grooming request! 🐾</div>';
+      var prep = [];
+      if (parking.value !== 'driveway') prep.push('Our van is about 24 feet long. If you can, save us a street spot close to your door.');
+      if (coat.value === 'matted') prep.push('Since ' + esc(dog) + '\'s coat is matted, we\'ll likely do a shorter, comfortable cut. Mats can be painful to brush out, and this is gentler on pups.');
+      if (temp.value !== 'loves') prep.push('We\'ll take it slow with ' + esc(dog) + ', with treats, breaks and no rushing. 💜');
+      prep.push('Please have ' + esc(dog) + ' go potty right before we arrive.');
+      $('email-body').innerHTML =
+        '<p>Hi ' + esc(first) + ',</p>' +
+        '<p>Thanks for reaching out! We can\'t wait to meet ' + esc(dog) + '. Here\'s what we have:</p>' +
+        '<ul><li>' + esc(est.pkg.dataset.label) + (addonNames.length ? ' + ' + esc(addonNames.join(', ')) : '') + '</li>' +
+        '<li>' + esc(days.join(', ')) + ', ' + esc(win.dataset.label.toLowerCase()) + '</li>' +
+        '<li>Estimated total: <strong>' + money(est.total) + '</strong></li></ul>' +
+        '<p>We\'ll ' + (val('owner-phone') ? 'text you' : 'email you') + ' within 2 hours to lock in an exact time.</p>' +
+        '<p><strong>Before your appointment:</strong></p><ul>' + prep.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' +
+        '<p>See you soon!<br>The Sudsy Pup team</p>';
+
+      // Owner lead summary
+      $('lead-title').textContent = 'New lead: ' + dog + ' (' + breed + ')';
+      $('lead-sub').textContent = owner + ' · ZIP ' + val('zip') + ' · ' + money(est.total) + ' estimate';
+      var flags = [];
+      var sizeWord = { small: 'small', medium: 'medium', large: 'large', xl: 'extra-large' }[size.value];
+      flags.push({ text: '⏱ Book a ' + fmtHours(est.hours) + ' slot: ' + est.pkg.dataset.label + ', ' + sizeWord + ' dog', ok: true });
+      if (coat.value === 'matted') flags.push({ text: '✂️ Matted coat: ' + money(MATTED_FEE) + ' dematting fee quoted. Customer was told to expect a shorter cut.' });
+      if (temp.value === 'anxious') flags.push({ text: '💛 Anxious dog: book as the last appointment of the day and allow extra time.' });
+      if (temp.value === 'nervous') flags.push({ text: '💛 Nervous dog: go slow and take breaks.' });
+      if (parking.value !== 'driveway') flags.push({ text: '🚐 No driveway (' + parking.dataset.label.toLowerCase() + '): confirm parking before the visit.' });
+      if (est.pkg.value === 'puppy' && (size.value === 'large' || size.value === 'xl')) flags.push({ text: '🐶 Puppy Intro selected for a large dog: double-check age.' });
+      if (val('dog-notes')) flags.push({ text: '📝 Owner notes: “' + val('dog-notes') + '”' });
+      $('flags').innerHTML = '';
+      flags.forEach(function (f) { var li = document.createElement('li'); li.textContent = f.text; if (f.ok) li.className = 'ok'; $('flags').appendChild(li); });
+
+      var rows = [
+        ['Dog', dog + ', ' + size.dataset.label],
+        ['Coat / temperament', coat.dataset.label + ' · ' + temp.dataset.label],
+        ['Service', est.pkg.dataset.label + (addonNames.length ? ' + ' + addonNames.join(', ') : '')],
+        ['Availability', days.join(', ') + ' · ' + win.dataset.label],
+        ['Parking', parking.dataset.label],
+        ['Contact', val('owner-email') + (val('owner-phone') ? ' · ' + val('owner-phone') : '')],
+        ['Source', $('heard').value || 'Not given']
+      ];
+      $('lead-table').innerHTML = '';
+      rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        var th = document.createElement('th'); th.textContent = r[0];
+        var td = document.createElement('td'); td.textContent = r[1];
+        tr.appendChild(th); tr.appendChild(td);
+        $('lead-table').appendChild(tr);
+      });
+
+      form.hidden = true;
+      $('results').hidden = false;
+      $('results-title').focus();
+      $('results').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    $('restart').addEventListener('click', function () {
+      form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      $('results').hidden = true;
+      form.hidden = false;
+      updateRunningTotal();
+      showStep(0, true);
+    });
+
+    showStep(0, false);
+  })();
+  </script>
+</body>
+</html>

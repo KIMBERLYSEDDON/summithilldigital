@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo: Bakery Chat Assistant | Summit Hill Digital</title>
+  <meta name="description" content="Demo by Summit Hill Digital: a website chat assistant that instantly answers hours, 'are you open?', menu and ordering questions. No AI subscription needed." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="stylesheet" href="../demo.css" />
+  <style>
+    body { --brand: #8a4b2a; --brand-dark: #5e3119; --brand-soft: #f6e6d8; --bg: #fdf8f1; --font-display: Georgia, "Times New Roman", serif; }
+
+    .try-it { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 12px 18px; background: var(--brand-soft); color: var(--brand-dark); border-radius: 999px; font-weight: 700; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 12px; }
+    .menu-item { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(94, 49, 25, .08); }
+    .menu-item .emoji { font-size: 2rem; }
+    .menu-item h3 { font-family: var(--font-display); margin: 8px 0 4px; font-size: 1.2rem; color: var(--brand-dark); }
+    .menu-item p { margin: 0; color: #5f5a55; font-size: .94rem; }
+    .menu-item .price { display: block; margin-top: 10px; font-weight: 800; color: var(--brand); }
+    .section-title { font-family: var(--font-display); font-size: 2rem; color: var(--brand-dark); margin: 48px 0 8px; }
+
+    .info-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .hours-list { list-style: none; padding: 0; margin: 0; }
+    .hours-list li { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #e7dccf; }
+    .hours-list li.today { font-weight: 800; color: var(--brand-dark); }
+
+    /* ---------- Chat widget ---------- */
+    .chat-launcher {
+      position: fixed; right: 22px; bottom: 22px; z-index: 50;
+      width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer;
+      background: var(--brand); color: #fff; font-size: 1.7rem;
+      box-shadow: 0 10px 30px rgba(94, 49, 25, .35);
+    }
+    .chat-launcher:hover { background: var(--brand-dark); }
+    .chat {
+      position: fixed; right: 22px; bottom: 100px; z-index: 50;
+      width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 150px));
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(40, 20, 10, .28);
+    }
+    .chat[hidden] { display: none; }
+    .chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: var(--brand-dark); color: #fff; }
+    .chat-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--brand-soft); display: grid; place-items: center; font-size: 1.3rem; }
+    .chat-head strong { display: block; font-size: 1rem; }
+    .chat-head span { font-size: .82rem; opacity: .85; }
+    .chat-close { margin-left: auto; background: none; border: 0; color: #fff; font-size: 1.4rem; cursor: pointer; padding: 4px 8px; }
+    .chat-log { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: #fffaf4; }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: .95rem; line-height: 1.45; }
+    .msg.bot { align-self: flex-start; background: #fff; border: 1px solid #f0e4d6; border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 4px; }
+    .msg ul { margin: 6px 0 0; padding-left: 18px; }
+    .msg .status { display: inline-block; margin-bottom: 4px; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; }
+    .status.open { background: #dcf3e3; color: #17643a; }
+    .status.closed { background: #fde4e1; color: #a32a1c; }
+    .typing { align-self: flex-start; padding: 10px 14px; background: #fff; border: 1px solid #f0e4d6; border-radius: 16px; color: #9a8f84; font-size: .9rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { border: 1.5px solid var(--brand); background: #fff; color: var(--brand-dark); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+    .chip:hover { background: var(--brand-soft); }
+    .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #f0e4d6; background: #fff; }
+    .chat-form input { min-height: 44px; border-radius: 999px; }
+    .chat-form button { min-height: 44px; padding: 0 18px; }
+
+    @media (max-width: 800px) {
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .info-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) { .menu-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="wrap">
+      <span>✨ <strong>Demo:</strong> a fictional bakery showing a website chat assistant, built by Summit Hill Digital.</span>
+      <span class="banner-links">
+        <a href="../">All demos</a>
+        <a class="banner-cta" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Want this? Book a free chat</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="biz-header">
+    <div class="wrap">
+      <a class="biz-name" href="#top">Hearth &amp; Honey Bakery</a>
+      <nav class="biz-nav" aria-label="Bakery navigation">
+        <a href="#menu">Menu</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="biz-hero">
+      <div class="wrap">
+        <h1>Fresh bread and pastries, baked every morning.</h1>
+        <p>Small-batch sourdough, flaky croissants and custom cakes from a neighborhood kitchen.</p>
+        <div class="try-it">👉 Try the chat assistant: ask “are you open?” or “do you have gluten-free?”</div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <h2 class="section-title">Today's favorites</h2>
+        <div class="menu-grid">
+          <article class="menu-item"><span class="emoji" aria-hidden="true">🍞</span><h3>Country sourdough</h3><p>Naturally leavened, 24-hour ferment.</p><span class="price">$9</span></article>
+          <article class="menu-item"><span class="emoji" aria-hidden="true">🥐</span><h3>Butter croissant</h3><p>Laminated by hand, baked fresh at 7am.</p><span class="price">$4.50</span></article>
+          <article class="menu-item"><span class="emoji" aria-hidden="true">🌀</span><h3>Cinnamon morning bun</h3><p>Orange zest, brown sugar, flaky layers.</p><span class="price">$5</span></article>
+          <article class="menu-item"><span class="emoji" aria-hidden="true">🥧</span><h3>Seasonal fruit galette</h3><p>Whatever's best at the market this week.</p><span class="price">$6</span></article>
+          <article class="menu-item"><span class="emoji" aria-hidden="true">🍪</span><h3>Brown butter cookie</h3><p>Dark chocolate and flaky sea salt.</p><span class="price">$3</span></article>
+          <article class="menu-item"><span class="emoji" aria-hidden="true">🎂</span><h3>Custom cakes</h3><p>Birthdays, showers and celebrations. 72 hours' notice.</p><span class="price">From $45</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap">
+        <h2 class="section-title">Visit us</h2>
+        <div class="info-row">
+          <div class="card">
+            <h3 style="margin-top:0">Hours <small style="font-weight:500;color:#7a716a">(Eastern time)</small></h3>
+            <ul class="hours-list" id="hours-list"></ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Find us</h3>
+            <p>48 Orchard Lane, Anytown<br />Free street parking out front, plus a bike rack.</p>
+            <p>(555) 010-0148<br />hello@hearthandhoney.example</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="biz-footer">
+    <div class="wrap">
+      <span>Hearth &amp; Honey Bakery is a fictional business created for this demo.</span>
+      <span>Demo by <a href="../../">Summit Hill Digital</a></span>
+    </div>
+  </footer>
+
+  <!-- ---------- Chat widget ---------- -->
+  <button class="chat-launcher" id="chat-launcher" aria-controls="chat" aria-expanded="true" aria-label="Close chat">💬</button>
+  <section class="chat" id="chat" aria-label="Chat with Hearth &amp; Honey">
+    <div class="chat-head">
+      <div class="chat-avatar" aria-hidden="true">🥐</div>
+      <div><strong>Hearth &amp; Honey</strong><span>Usually answers instantly</span></div>
+      <button class="chat-close" id="chat-close" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+    <form class="chat-form" id="chat-form">
+      <label class="visually-hidden" for="chat-input">Type your question</label>
+      <input type="text" id="chat-input" placeholder="Ask about hours, menu, cakes…" autocomplete="off" />
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </section>
+
+  <script>
+  (function () {
+    // ---------- Business data: edit this to set up a new business ----------
+    var TIMEZONE = 'America/New_York';
+    // Hours by weekday (0 = Sunday). Values are [open hour, close hour] in 24h time, or null if closed.
+    var HOURS = { 0: [8, 12], 1: null, 2: [7, 15], 3: [7, 15], 4: [7, 15], 5: [7, 15], 6: [8, 14] };
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var MAIN_CHIPS = ['Are you open now?', 'Hours', 'What do you offer?', 'Custom cakes', 'Gluten-free?', 'Where are you?'];
+
+    // ---------- Time helpers ----------
+    function nowInBusinessTz() {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: TIMEZONE, weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+      var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+      var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+      return { day: day, minutes: (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10) };
+    }
+    function fmt(h) { return h === 12 ? '12pm' : h > 12 ? (h - 12) + 'pm' : h + 'am'; }
+
+    function openStatus() {
+      var now = nowInBusinessTz();
+      var today = HOURS[now.day];
+      if (today && now.minutes >= today[0] * 60 && now.minutes < today[1] * 60) {
+        var left = today[1] * 60 - now.minutes;
+        var soon = left <= 60 ? ' (heads up, that\'s in ' + left + ' minutes!)' : '';
+        return { open: true, text: 'Yes! We\'re open until ' + fmt(today[1]) + ' today' + soon + '.' };
+      }
+      if (today && now.minutes < today[0] * 60) {
+        return { open: false, text: 'Not yet. We open today at ' + fmt(today[0]) + '.' };
+      }
+      for (var i = 1; i <= 7; i++) {
+        var d = (now.day + i) % 7;
+        if (HOURS[d]) {
+          var when = i === 1 ? 'tomorrow' : DAYS[d];
+          return { open: false, text: 'We\'re closed right now. We open ' + when + ' at ' + fmt(HOURS[d][0]) + '.' };
+        }
+      }
+      return { open: false, text: 'We\'re closed right now.' };
+    }
+
+    function hoursHtml() {
+      var today = nowInBusinessTz().day;
+      var order = [2, 3, 4, 5, 6, 0, 1];
+      return '<ul>' + order.map(function (d) {
+        var h = HOURS[d];
+        var label = DAYS[d] + ': ' + (h ? fmt(h[0]) + '–' + fmt(h[1]) : 'Closed');
+        return '<li>' + (d === today ? '<strong>' + label + ' (today)</strong>' : label) + '</li>';
+      }).join('') + '</ul>';
+    }
+
+    // Fill the visible hours card too
+    (function renderHoursCard() {
+      var today = nowInBusinessTz().day;
+      var list = document.getElementById('hours-list');
+      [2, 3, 4, 5, 6, 0, 1].forEach(function (d) {
+        var li = document.createElement('li');
+        if (d === today) li.className = 'today';
+        var h = HOURS[d];
+        li.innerHTML = '<span>' + DAYS[d] + '</span><span>' + (h ? fmt(h[0]) + '–' + fmt(h[1]) : 'Closed') + '</span>';
+        list.appendChild(li);
+      });
+    })();
+
+    // ---------- Answers ----------
+    // Each intent has keywords (matched at the start of a word) and a reply.
+    var INTENTS = [
+      { keys: ['open now', 'are you open', 'still open', 'open today', 'open right now', 'closed today', 'open yet'],
+        reply: function () { var s = openStatus(); return '<span class="status ' + (s.open ? 'open' : 'closed') + '">' + (s.open ? 'Open now' : 'Closed') + '</span><br>' + s.text; },
+        chips: ['Hours', 'What do you offer?'] },
+      { keys: ['hour', 'when', 'time', 'close', 'open', 'schedule', 'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'weekend', 'tomorrow'],
+        reply: function () { return 'Here are our hours (Eastern time):' + hoursHtml() + '<br>' + openStatus().text; },
+        chips: ['Where are you?', 'What do you offer?'] },
+      { keys: ['cake', 'custom', 'birthday', 'wedding', 'shower', 'pre-order', 'preorder', 'order ahead', 'catering', 'party', 'large order'],
+        reply: function () { return 'We love a celebration! 🎂 Custom cakes start at <strong>$45</strong> (6-inch, serves 8–10) and need <strong>72 hours\' notice</strong>. For bigger orders or catering, email hello@hearthandhoney.example with your date, size and flavor ideas.'; },
+        chips: ['Gluten-free?', 'Hours'] },
+      { keys: ['gluten', 'vegan', 'allerg', 'nut', 'dairy', 'egg', 'dietary', 'celiac'],
+        reply: function () { return 'We bake a <strong>gluten-free almond cake</strong> and a <strong>vegan oat cookie</strong> daily. Our kitchen does handle wheat, nuts, dairy and eggs, so we can\'t guarantee zero cross-contact. Please let us know about any allergies when you order.'; },
+        chips: ['What do you offer?', 'Custom cakes'] },
+      { keys: ['menu', 'offer', 'sell', 'bread', 'sourdough', 'pastr', 'croissant', 'cookie', 'muffin', 'scone', 'bun', 'galette', 'coffee', 'have', 'food', 'eat'],
+        reply: function () { return 'Here\'s what\'s usually on the counter:<ul><li>Country sourdough, $9</li><li>Butter croissant, $4.50</li><li>Cinnamon morning bun, $5</li><li>Seasonal fruit galette, $6</li><li>Brown butter cookie, $3</li></ul>Croissants and buns sell out fast on weekends, so come early!'; },
+        chips: ['Are you open now?', 'Custom cakes'] },
+      { keys: ['price', 'cost', 'how much', 'expensive', 'cheap'],
+        reply: function () { return 'Most pastries are <strong>$3–$6</strong>, loaves are <strong>$9</strong>, and custom cakes start at <strong>$45</strong>.'; },
+        chips: ['What do you offer?', 'Custom cakes'] },
+      { keys: ['where', 'address', 'location', 'park', 'direction', 'find you', 'located'],
+        reply: function () { return 'We\'re at <strong>48 Orchard Lane, Anytown</strong>. There\'s free street parking right out front and a bike rack by the door. 🚲'; },
+        chips: ['Are you open now?', 'Hours'] },
+      { keys: ['phone', 'call', 'email', 'contact', 'talk', 'human', 'person', 'someone'],
+        reply: function () { return 'You can reach a real human at <strong>(555) 010-0148</strong> during open hours, or email <strong>hello@hearthandhoney.example</strong> anytime.'; },
+        chips: ['Hours'] },
+      { keys: ['thank', 'great', 'awesome', 'perfect', 'cool'],
+        reply: function () { return 'You\'re so welcome! Hope to see you soon. 🥐'; },
+        chips: [] },
+      { keys: ['hi', 'hello', 'hey', 'good morning', 'howdy'],
+        reply: function () { return 'Hi there! 👋 What can I help you with?'; },
+        chips: MAIN_CHIPS }
+    ];
+    var FALLBACK = {
+      reply: function () { return 'Hmm, I\'m not sure about that one. 🤔 Try one of these, or reach us at (555) 010-0148.'; },
+      chips: MAIN_CHIPS
+    };
+
+    function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function findIntent(text) {
+      var q = text.toLowerCase();
+      var best = null, bestScore = 0;
+      INTENTS.forEach(function (intent) {
+        var score = intent.keys.reduce(function (n, k) { return n + (new RegExp('\\b' + escapeRegex(k)).test(q) ? k.length : 0); }, 0);
+        if (score > bestScore) { best = intent; bestScore = score; }
+      });
+      return best || FALLBACK;
+    }
+
+    // ---------- Chat UI ----------
+    var log = document.getElementById('chat-log');
+    var form = document.getElementById('chat-form');
+    var input = document.getElementById('chat-input');
+    var chat = document.getElementById('chat');
+    var launcher = document.getElementById('chat-launcher');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function scrollDown() { log.scrollTop = log.scrollHeight; }
+    function clearChips() { log.querySelectorAll('.chips').forEach(function (c) { c.remove(); }); }
+
+    function addUser(text) {
+      var m = document.createElement('div');
+      m.className = 'msg user';
+      m.textContent = text;
+      log.appendChild(m);
+      scrollDown();
+    }
+    function addBot(html, chips) {
+      var m = document.createElement('div');
+      m.className = 'msg bot';
+      m.innerHTML = html; // replies are written above, never user input
+      log.appendChild(m);
+      if (chips && chips.length) {
+        var row = document.createElement('div');
+        row.className = 'chips';
+        chips.forEach(function (c) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip';
+          b.textContent = c;
+          b.addEventListener('click', function () { ask(c); });
+          row.appendChild(b);
+        });
+        log.appendChild(row);
+      }
+      scrollDown();
+    }
+
+    function ask(text) {
+      clearChips();
+      addUser(text);
+      var intent = findIntent(text);
+      var typing = document.createElement('div');
+      typing.className = 'typing';
+      typing.textContent = 'Typing…';
+      log.appendChild(typing);
+      scrollDown();
+      setTimeout(function () {
+        typing.remove();
+        addBot(intent.reply(), intent.chips);
+      }, reduceMotion ? 0 : 550);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      ask(text);
+    });
+
+    function setOpen(open) {
+      chat.hidden = !open;
+      launcher.setAttribute('aria-expanded', String(open));
+      launcher.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
+      launcher.textContent = open ? '×' : '💬';
+      if (open) input.focus({ preventScroll: true });
+    }
+    launcher.addEventListener('click', function () { setOpen(chat.hidden); });
+    document.getElementById('chat-close').addEventListener('click', function () { setOpen(false); launcher.focus(); });
+
+    // Greeting
+    var s = openStatus();
+    addBot('Hi! 👋 I\'m the Hearth &amp; Honey assistant. <span class="status ' + (s.open ? 'open' : 'closed') + '">' + (s.open ? 'Open now' : 'Closed') + '</span><br>' + s.text + ' What can I help you with?', MAIN_CHIPS);
+    launcher.textContent = '×';
+  })();
+  </script>
+</body>
+</html>
