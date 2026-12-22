@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Demos: Website Tools for Small Businesses | Summit Hill Digital</title>
-  <meta name="description" content="Try live demos of website tools for small businesses: a chat assistant that answers hours and menu questions, an instant quote calculator, and a smart intake form with automatic replies." />
+  <meta name="description" content="Try live demos of website tools for small businesses: a photo quote request for handymen, a chat assistant that answers hours and menu questions, an instant quote calculator, and a smart intake form with automatic replies." />
   <link rel="canonical" href="https://www.summithilldigital.com/demo/" />
   <meta property="og:title" content="Live demos | Summit Hill Digital" />
   <meta property="og:description" content="Click around real, working examples of tools that answer customer questions and capture leads 24/7." />
@@ -21,7 +21,7 @@
     .demos-hero { padding: 64px 0 36px; }
     .demos-hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.045em; margin: 0 0 16px; color: #15211f; max-width: 780px; }
     .demos-hero p { font-size: 1.15rem; color: #4a5a55; max-width: 640px; margin: 0; }
-    .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .demo-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-top: 6px solid var(--c); transition: transform .2s ease, box-shadow .2s ease; }
     .demo-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.12); }
     .demo-card .emoji { font-size: 2.4rem; }
@@ -48,10 +48,18 @@
   <main class="wrap">
     <section class="demos-hero">
       <h1>See it in action. Click around, it all works.</h1>
-      <p>These are working demos for three made-up small businesses. Each one answers customer questions or captures leads automatically, even at 11pm when you're off the clock.</p>
+      <p>These are working demos for four made-up small businesses. Each one answers customer questions or captures leads automatically, even at 11pm when you're off the clock.</p>
     </section>
 
     <section class="demo-grid" aria-label="Demos">
+      <a class="card demo-card" href="./handyman/" style="--c:#1e4e8c">
+        <span class="emoji" aria-hidden="true">📷</span>
+        <span class="biz">Handyman</span>
+        <h2>Photo quote request</h2>
+        <p>Customers snap a photo of the problem and get a ballpark price and an instant text back.</p>
+        <ul><li>Photo upload from any phone</li><li>Ballpark price as they choose</li><li>Owner job card with photos and flags</li></ul>
+        <span class="go">Send a photo →</span>
+      </a>
       <a class="card demo-card" href="./chat/" style="--c:#8a4b2a">
         <span class="emoji" aria-hidden="true">💬</span>
         <span class="biz">Bakery</span>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo: Handyman Photo Quote Request | Summit Hill Digital</title>
+  <meta name="description" content="Demo by Summit Hill Digital: a photo quote request for handymen and trades. Customers snap the problem, get a ballpark price and an instant text, and the owner gets a tidy job card." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="stylesheet" href="../demo.css" />
+  <style>
+    body { --brand: #1e4e8c; --brand-dark: #163a68; --brand-soft: #e1ebf7; --bg: #f6f7f9; --hi: #f2b705; }
+
+    .biz-name .mark { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 8px; background: var(--hi); color: var(--brand-dark); font-size: 1.1rem; vertical-align: middle; }
+    .biz-hero .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding: 0; list-style: none; }
+    .biz-hero .badges li { padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06); font-size: .88rem; font-weight: 700; color: var(--brand-dark); }
+
+    .quote-layout { display: grid; grid-template-columns: 1.3fr .85fr; gap: 28px; align-items: start; }
+    .quote-layout[hidden] { display: none; }
+    .quote-form h2 { margin: 0 0 4px; font-size: 1.45rem; color: var(--brand-dark); }
+    .quote-form .sub { margin: 0 0 22px; color: #5c6470; }
+    .form-section { padding-top: 20px; margin-top: 6px; border-top: 1px solid #e6e9ee; }
+    .form-section:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+
+    /* Photo drop zone */
+    .dropzone { position: relative; display: grid; place-items: center; gap: 4px; padding: 26px 18px; border: 2px dashed #b9c6d8; border-radius: 14px; background: #fafcff; text-align: center; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+    .dropzone:hover, .dropzone.drag { background: var(--brand-soft); border-color: var(--brand); }
+    .dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .dropzone input:focus-visible + .dz-icon { outline: 3px solid var(--brand-dark); outline-offset: 4px; border-radius: 8px; }
+    .dz-icon { font-size: 2rem; line-height: 1; }
+    .dz-title { font-weight: 800; color: var(--brand-dark); }
+    .dz-sub { font-size: .88rem; color: #5c6470; }
+    .photo-tip { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #fff7d6; color: #5d4700; font-size: .9rem; }
+    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .thumbs:empty { display: none; }
+    .thumbs li { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #e6e9ee; }
+    .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumbs button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; }
+    .photos-label { margin: 0 0 8px; font-size: .95rem; }
+    .photos-label .hint { color: #6b706d; font-size: .85rem; }
+    .privacy-note { margin: 8px 0 0; font-size: .82rem; color: #6b7280; }
+
+    /* Sidebar estimate */
+    .side { position: sticky; top: 20px; display: grid; gap: 18px; }
+    .estimate-label { margin: 0; font-weight: 700; color: #5c6470; }
+    .estimate { margin: 4px 0 6px; font-size: clamp(2rem, 4.5vw, 2.7rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; color: var(--brand-dark); }
+    .estimate small { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #5c6470; }
+    .estimate-note { margin: 0; font-size: .86rem; color: #6b7280; }
+    .rush { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: #fde4e1; color: #a32a1c; font-weight: 700; font-size: .86rem; }
+    .rush[hidden] { display: none; }
+    .next-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+    .next-steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: .93rem; color: #3f4650; }
+    .next-steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--hi); color: var(--brand-dark); font-weight: 900; }
+    .side h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--brand-dark); }
+
+    /* ---------- Results ---------- */
+    .results[hidden] { display: none; }
+    .results-head { text-align: center; max-width: 720px; margin: 0 auto 26px; }
+    .results-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--brand-dark); margin: 0 0 8px; letter-spacing: -0.02em; }
+    .results-head h2:focus { outline: none; }
+    .results-head p { color: #5c6470; margin: 0; }
+    .results-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; align-items: start; }
+    .panel-label { display: inline-block; margin-bottom: 14px; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+    .panel-label.customer { background: #dcf3e3; color: #17643a; }
+    .panel-label.owner { background: #fff0c2; color: #6b5300; }
+
+    /* Phone with text messages */
+    .phone { max-width: 330px; margin: 0 auto; padding: 14px 12px 18px; border-radius: 34px; background: #111827; }
+    .phone-screen { border-radius: 24px; background: #fff; overflow: hidden; }
+    .phone-top { padding: 12px 14px; background: #f3f4f6; text-align: center; font-size: .82rem; color: #374151; border-bottom: 1px solid #e5e7eb; }
+    .phone-top strong { display: block; font-size: .95rem; color: #111827; }
+    .sms-log { display: grid; gap: 8px; padding: 14px 12px 18px; min-height: 260px; align-content: start; }
+    .sms { max-width: 85%; padding: 9px 13px; border-radius: 18px; font-size: .9rem; line-height: 1.4; background: #e9e9eb; color: #111827; border-bottom-left-radius: 6px; }
+    .sms-time { text-align: center; font-size: .74rem; color: #9ca3af; }
+
+    /* Owner job card */
+    .job-title { margin: 0 0 4px; font-size: 1.25rem; color: #1f2937; }
+    .job-sub { margin: 0 0 14px; color: #6b7280; font-size: .9rem; }
+    .job-photos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .job-photos li { width: 84px; height: 84px; border-radius: 10px; overflow: hidden; background: #e5e7eb; }
+    .job-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .flags { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .flags li { padding: 10px 12px; border-radius: 10px; background: #fff7e0; border-left: 4px solid #e0a800; font-size: .9rem; }
+    .flags li.ok { background: #eaf7ee; border-left-color: #2e9b57; }
+    .flags li.urgent { background: #fdecea; border-left-color: #c0392b; }
+    .lead-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .lead-table th { text-align: left; color: #6b7280; font-weight: 600; padding: 7px 10px 7px 0; vertical-align: top; width: 32%; }
+    .lead-table td { padding: 7px 0; border-bottom: 1px solid #eef0f3; }
+    .lead-table tr:first-child td, .lead-table tr:first-child th { border-top: 1px solid #eef0f3; }
+    .quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .quick-actions .btn { min-height: 40px; padding: 0 16px; font-size: .9rem; }
+    .action-msg { margin: 10px 0 0; font-size: .9rem; font-weight: 700; color: #17643a; min-height: 1.3em; }
+    .automations { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .automations span { padding: 5px 10px; border-radius: 999px; background: #eaf7ee; color: #17643a; font-size: .82rem; font-weight: 700; }
+    .restart { display: flex; justify-content: center; margin-top: 28px; }
+
+    @media (max-width: 900px) {
+      .quote-layout, .results-grid { grid-template-columns: 1fr; }
+      .side { position: static; }
+    }
+    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .dropzone { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="wrap">
+      <span>✨ <strong>Demo:</strong> a fictional handyman company showing a photo quote request with instant text replies, built by Summit Hill Digital.</span>
+      <span class="banner-links">
+        <a href="../">All demos</a>
+        <a class="banner-cta" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Want this? Book a free chat</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="biz-header">
+    <div class="wrap">
+      <a class="biz-name" href="#top"><span class="mark" aria-hidden="true">🔨</span>Square Level Handyman Co.</a>
+      <nav class="biz-nav" aria-label="Handyman navigation">
+        <a href="#quote">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="biz-hero">
+      <div class="wrap">
+        <h1>Snap a photo. Get a ballpark price today.</h1>
+        <p>Drywall holes, leaky faucets, sticky doors, TV mounts. Show us what needs fixing and we'll text you back, no phone tag.</p>
+        <ul class="badges">
+          <li>Licensed &amp; insured</li>
+          <li>Upfront pricing</li>
+          <li>Text replies within 1 hour</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="quote">
+      <div class="wrap">
+        <div class="quote-layout" id="quote-layout">
+          <form class="card quote-form" id="quote-form" novalidate>
+            <h2>What needs fixing?</h2>
+            <p class="sub">Takes about a minute. Photos help us price it right the first time.</p>
+
+            <div class="form-section">
+              <fieldset data-required>
+                <legend>Type of job</legend>
+                <div class="choices" id="job-types">
+                  <label class="choice"><input type="radio" name="job" value="drywall" data-label="Drywall repair"><span>🧱 Drywall</span></label>
+                  <label class="choice"><input type="radio" name="job" value="paint" data-label="Painting"><span>🎨 Painting</span></label>
+                  <label class="choice"><input type="radio" name="job" value="plumbing" data-label="Plumbing fix"><span>🚰 Plumbing</span></label>
+                  <label class="choice"><input type="radio" name="job" value="door" data-label="Door or window"><span>🚪 Door / window</span></label>
+                  <label class="choice"><input type="radio" name="job" value="fixture" data-label="Light or fan install"><span>💡 Light / fan</span></label>
+                  <label class="choice"><input type="radio" name="job" value="mount" data-label="TV or shelf mounting"><span>📺 Mounting</span></label>
+                  <label class="choice"><input type="radio" name="job" value="carpentry" data-label="Carpentry or trim"><span>🪚 Carpentry</span></label>
+                  <label class="choice"><input type="radio" name="job" value="other" data-label="Something else"><span>🧰 Something else</span></label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="details">Tell us what's going on</label>
+                <textarea id="details" name="details" required placeholder="e.g. Doorknob went through the wall in the hallway, about the size of a fist."></textarea>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <p class="photos-label"><strong>Add photos</strong> <span class="hint">(optional, up to 6)</span></p>
+              <label class="dropzone" id="dropzone">
+                <input type="file" id="photos" accept="image/*" multiple aria-describedby="photo-privacy">
+                <span class="dz-icon" aria-hidden="true">📷</span>
+                <span class="dz-title">Tap to take or add photos</span>
+                <span class="dz-sub">or drag them here</span>
+              </label>
+              <p class="photo-tip" id="photo-tip">📸 Tip: one close-up of the problem and one wide shot of the room works best.</p>
+              <ul class="thumbs" id="thumbs" aria-label="Photos added"></ul>
+              <p class="privacy-note" id="photo-privacy">Demo only: your photos stay on your device and are never uploaded.</p>
+            </div>
+
+            <div class="form-section">
+              <fieldset data-required>
+                <legend>Roughly how big is the job?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="size" value="small" data-label="Small (about an hour)"><span>Small <small>about an hour</small></span></label>
+                  <label class="choice"><input type="radio" name="size" value="medium" data-label="Medium (half a day)"><span>Medium <small>half a day</small></span></label>
+                  <label class="choice"><input type="radio" name="size" value="large" data-label="Big (a full day or more)"><span>Big <small>a day or more</small></span></label>
+                  <label class="choice"><input type="radio" name="size" value="unsure" data-label="Not sure"><span>Not sure</span></label>
+                </div>
+              </fieldset>
+              <fieldset data-required>
+                <legend>How soon do you need it?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="urgency" value="asap" data-label="ASAP (leak or safety issue)"><span>ASAP <small>leak or safety issue</small></span></label>
+                  <label class="choice"><input type="radio" name="urgency" value="week" data-label="This week"><span>This week</span></label>
+                  <label class="choice"><input type="radio" name="urgency" value="two-weeks" data-label="In the next 2 weeks"><span>Next 2 weeks</span></label>
+                  <label class="choice"><input type="radio" name="urgency" value="flexible" data-label="Flexible"><span>Flexible</span></label>
+                </div>
+              </fieldset>
+              <fieldset data-required>
+                <legend>The property is</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="property" value="own" data-label="A home I own"><span>A home I own</span></label>
+                  <label class="choice"><input type="radio" name="property" value="rent" data-label="A place I rent"><span>A place I rent</span></label>
+                  <label class="choice"><input type="radio" name="property" value="landlord" data-label="A rental I manage"><span>A rental I manage</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="form-section">
+              <div class="two-col">
+                <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+                <div class="field"><label for="phone">Mobile number <span class="hint">(we'll text you)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" required data-pattern="^[\d\s().+-]{10,}$"></div>
+              </div>
+              <div class="two-col">
+                <div class="field"><label for="email">Email <span class="hint">(optional)</span></label><input type="email" id="email" name="email" autocomplete="email" data-pattern="^$|^[^\s@]+@[^\s@]+\.[^\s@]+$"></div>
+                <div class="field"><label for="zip">ZIP code</label><input type="text" id="zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required data-pattern="^\d{5}$"></div>
+              </div>
+            </div>
+
+            <p class="error-msg" id="form-error" role="alert"></p>
+            <button class="btn" type="submit">Send my quote request →</button>
+          </form>
+
+          <aside class="side" aria-label="Your estimate">
+            <div class="card">
+              <p class="estimate-label">Your ballpark</p>
+              <p class="estimate" id="estimate" aria-live="polite">Pick a job <small>to see a range</small></p>
+              <p class="estimate-note">A starting range based on similar jobs. We confirm the exact price after we see your photos, before any work starts.</p>
+              <span class="rush" id="rush" hidden>Includes $75 same-day priority fee</span>
+            </div>
+            <div class="card">
+              <h3>What happens next</h3>
+              <ol class="next-steps">
+                <li>You get a text right away confirming we have your request.</li>
+                <li>We look at your photos and text you a firm price.</li>
+                <li>Pick a time that works and we show up ready to fix it.</li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Results -->
+        <div class="results" id="results" hidden>
+          <div class="results-head">
+            <h2 tabindex="-1" id="results-title">Request sent! Here's what just happened automatically.</h2>
+            <p>In a live setup, the text goes to the customer and the job card goes to the owner the second the form is submitted. (This is a demo, so nothing was actually sent.)</p>
+          </div>
+          <div class="results-grid">
+            <section class="card" aria-labelledby="cust-label">
+              <span class="panel-label customer" id="cust-label">💬 The customer gets a text</span>
+              <div class="phone">
+                <div class="phone-screen">
+                  <div class="phone-top"><strong>Square Level Handyman</strong>Text message</div>
+                  <div class="sms-log" id="sms-log"></div>
+                </div>
+              </div>
+            </section>
+            <section class="card" aria-labelledby="owner-label">
+              <span class="panel-label owner" id="owner-label">📋 The owner gets a job card</span>
+              <h3 class="job-title" id="job-title"></h3>
+              <p class="job-sub" id="job-sub"></p>
+              <ul class="job-photos" id="job-photos" aria-label="Customer photos"></ul>
+              <ul class="flags" id="flags"></ul>
+              <table class="lead-table"><tbody id="lead-table"></tbody></table>
+              <div class="quick-actions">
+                <button class="btn" type="button" data-action="Firm quote texted to the customer.">Text a firm quote</button>
+                <button class="btn btn-ghost" type="button" data-action="Asked the customer for more photos.">Ask for more photos</button>
+                <button class="btn btn-ghost" type="button" data-action="Booking link texted to the customer.">Send booking link</button>
+              </div>
+              <p class="action-msg" id="action-msg" role="status"></p>
+              <div class="automations">
+                <span>✓ Added to job software as a new request</span>
+                <span>✓ Follow-up reminder in 24 hrs</span>
+              </div>
+            </section>
+          </div>
+          <div class="restart"><button class="btn btn-ghost" type="button" id="restart">↺ Try it again</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="biz-footer">
+    <div class="wrap">
+      <span>Square Level Handyman Co. is a fictional business created for this demo.</span>
+      <span>Demo by <a href="../../">Summit Hill Digital</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    // ---------- Business rules: edit these to set up a new business ----------
+    // Price ranges [low, high] by job type and size.
+    var PRICES = {
+      drywall:   { small: [150, 250], medium: [300, 550],  large: [600, 1200] },
+      paint:     { small: [200, 350], medium: [400, 800],  large: [900, 2000] },
+      plumbing:  { small: [125, 225], medium: [250, 450],  large: [500, 1000] },
+      door:      { small: [120, 220], medium: [250, 450],  large: [500, 900] },
+      fixture:   { small: [100, 200], medium: [200, 400],  large: [450, 800] },
+      mount:     { small: [90, 160],  medium: [160, 300],  large: [300, 500] },
+      carpentry: { small: [150, 275], medium: [300, 600],  large: [700, 1500] },
+      other:     { small: [100, 250], medium: [250, 500],  large: [500, 1200] }
+    };
+    var RUSH_FEE = 75;
+    var MAX_PHOTOS = 6;
+    var PHOTO_TIPS = {
+      drywall: 'Hold a phone or a coin next to the hole so we can see the size.',
+      paint: 'Take one wide shot of each room or wall you want painted.',
+      plumbing: 'Get a close-up of the leak, plus a shot under the sink or behind the fixture.',
+      door: 'Show the whole door, plus a close-up of the hinge, latch or frame.',
+      fixture: 'Take a photo of the ceiling or wall box and the new fixture box.',
+      mount: 'Show the wall, plus the TV or shelf you want hung.',
+      carpentry: 'Take a wide shot plus a close-up of the damaged area.',
+      other: 'One close-up of the problem and one wide shot of the room works best.'
+    };
+
+    var form = document.getElementById('quote-form');
+    var $ = function (id) { return document.getElementById(id); };
+    var photos = []; // { url, name }
+
+    function checked(name) { return form.querySelector('input[name="' + name + '"]:checked'); }
+    function val(id) { return $(id).value.trim(); }
+    function money(n) { return '$' + n.toLocaleString('en-US'); }
+
+    // ---------- Ballpark estimate ----------
+    function estimate() {
+      var job = checked('job'), size = checked('size'), urgency = checked('urgency');
+      if (!job) return null;
+      var table = PRICES[job.value];
+      var range;
+      if (!size) range = [table.small[0], table.medium[1]];
+      else if (size.value === 'unsure') range = [table.small[0], table.large[1]];
+      else range = table[size.value].slice();
+      var rush = urgency && urgency.value === 'asap' ? RUSH_FEE : 0;
+      return { low: range[0] + rush, high: range[1] + rush, rush: rush, wide: !size || size.value === 'unsure' };
+    }
+
+    function updateEstimate() {
+      var e = estimate();
+      $('estimate').innerHTML = e
+        ? money(e.low) + '–' + money(e.high) + (e.wide ? ' <small>pick a size to narrow it down</small>' : '')
+        : 'Pick a job <small>to see a range</small>';
+      $('rush').hidden = !(e && e.rush);
+      var job = checked('job');
+      $('photo-tip').textContent = '📸 Tip: ' + PHOTO_TIPS[job ? job.value : 'other'];
+    }
+    form.addEventListener('change', updateEstimate);
+
+    // ---------- Photos (kept in the browser only) ----------
+    function addFiles(list) {
+      Array.prototype.forEach.call(list, function (file) {
+        if (!/^image\//.test(file.type) || photos.length >= MAX_PHOTOS) return;
+        photos.push({ url: URL.createObjectURL(file), name: file.name });
+      });
+      renderThumbs();
+    }
+    function renderThumbs() {
+      var ul = $('thumbs');
+      ul.innerHTML = '';
+      photos.forEach(function (p, i) {
+        var li = document.createElement('li');
+        var img = document.createElement('img');
+        img.src = p.url; img.alt = 'Photo ' + (i + 1) + ': ' + p.name;
+        var rm = document.createElement('button');
+        rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+        rm.addEventListener('click', function () { URL.revokeObjectURL(p.url); photos.splice(i, 1); renderThumbs(); });
+        li.appendChild(img); li.appendChild(rm); ul.appendChild(li);
+      });
+      document.querySelector('.dz-title').textContent = photos.length
+        ? photos.length + ' of ' + MAX_PHOTOS + ' photos added. Tap to add more'
+        : 'Tap to take or add photos';
+    }
+    $('photos').addEventListener('change', function (e) { addFiles(e.target.files); e.target.value = ''; });
+    var dz = $('dropzone');
+    ['dragenter', 'dragover'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.add('drag'); }); });
+    ['dragleave', 'drop'].forEach(function (t) { dz.addEventListener(t, function () { dz.classList.remove('drag'); }); });
+    dz.addEventListener('drop', function (e) { e.preventDefault(); addFiles(e.dataTransfer.files); });
+
+    // ---------- Validation ----------
+    function validate() {
+      var problems = [];
+      form.querySelectorAll('fieldset[data-required]').forEach(function (fs) {
+        if (!fs.querySelector('input:checked')) problems.push(fs.querySelector('legend').textContent.trim());
+      });
+      form.querySelectorAll('input[required], textarea[required], input[data-pattern]').forEach(function (el) {
+        var v = el.value.trim();
+        var bad = (el.required && !v) || (el.dataset.pattern && !new RegExp(el.dataset.pattern).test(v));
+        el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        if (bad) problems.push(form.querySelector('label[for="' + el.id + '"]').firstChild.textContent.trim());
+      });
+      if (problems.length) {
+        $('form-error').textContent = 'Please check: ' + problems.map(function (p) { return p.replace(/[?.:]$/, ''); }).join(', ') + '.';
+        return false;
+      }
+      $('form-error').textContent = '';
+      return true;
+    }
+
+    // ---------- Submit: build the text and the job card ----------
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validate()) return;
+
+      var name = val('name'), first = name.split(' ')[0];
+      var job = checked('job'), size = checked('size'), urgency = checked('urgency'), property = checked('property');
+      var est = estimate();
+      var range = money(est.low) + '–' + money(est.high);
+      var now = new Date();
+      var time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+      // Customer text messages
+      var texts = [
+        'Hi ' + first + ', this is Square Level Handyman! 🔨 We got your request for ' + job.dataset.label.toLowerCase() + '.',
+        photos.length
+          ? 'Thanks for the ' + (photos.length === 1 ? 'photo' : photos.length + ' photos') + '! Based on similar jobs, the ballpark is ' + range + '. We\'ll text you a firm price within the hour.'
+          : 'Ballpark for similar jobs is ' + range + '. Reply to this text with a photo or two and we can give you a firm price faster.'
+      ];
+      if (urgency.value === 'asap' && job.value === 'plumbing') texts.push('If water is actively leaking, turn off the shut-off valve under the sink or behind the toilet. We\'re calling you in a few minutes.');
+      else if (urgency.value === 'asap') texts.push('Since this is urgent, we\'ll call you in a few minutes to find the soonest time.');
+      if (property.value === 'rent') texts.push('Quick note: since you rent, please check with your landlord before we start any work.');
+      texts.push('Reply STOP to opt out.');
+      var log = $('sms-log');
+      log.innerHTML = '';
+      var stamp = document.createElement('div'); stamp.className = 'sms-time'; stamp.textContent = 'Today ' + time; log.appendChild(stamp);
+      texts.forEach(function (t) { var d = document.createElement('div'); d.className = 'sms'; d.textContent = t; log.appendChild(d); });
+
+      // Owner job card
+      $('job-title').textContent = 'New request: ' + job.dataset.label;
+      $('job-sub').textContent = name + ' · ZIP ' + val('zip') + ' · ballpark ' + range;
+      var jp = $('job-photos');
+      jp.innerHTML = '';
+      photos.forEach(function (p, i) { var li = document.createElement('li'); var img = document.createElement('img'); img.src = p.url; img.alt = 'Customer photo ' + (i + 1); li.appendChild(img); jp.appendChild(li); });
+
+      var flags = [];
+      if (urgency.value === 'asap') flags.push({ text: '🚨 Urgent' + (job.value === 'plumbing' ? ': possible active leak. Call first. The customer was told how to shut off the water.' : ': call the customer first.') + ' $' + RUSH_FEE + ' priority fee included.', cls: 'urgent' });
+      if (photos.length) flags.push({ text: '📷 ' + photos.length + (photos.length === 1 ? ' photo' : ' photos') + ' attached: you can likely quote without a site visit.', cls: 'ok' });
+      else flags.push({ text: '📷 No photos yet. The customer was asked to text some.' });
+      if (size.value === 'large' || size.value === 'unsure') flags.push({ text: '📏 ' + (size.value === 'large' ? 'Big job' : 'Size unknown') + ': consider an in-person estimate before quoting.' });
+      if (property.value === 'rent') flags.push({ text: '🏠 Renter: get landlord approval before starting.' });
+      if (property.value === 'landlord') flags.push({ text: '🏢 Property manager: possible repeat customer. Ask about their other units.', cls: 'ok' });
+      var fl = $('flags');
+      fl.innerHTML = '';
+      flags.forEach(function (f) { var li = document.createElement('li'); li.textContent = f.text; if (f.cls) li.className = f.cls; fl.appendChild(li); });
+
+      var rows = [
+        ['Job', job.dataset.label + ' · ' + size.dataset.label],
+        ['Details', val('details')],
+        ['When', urgency.dataset.label],
+        ['Property', property.dataset.label],
+        ['Contact', val('phone') + (val('email') ? ' · ' + val('email') : '')],
+        ['Received', 'Today at ' + time]
+      ];
+      var tb = $('lead-table');
+      tb.innerHTML = '';
+      rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        var th = document.createElement('th'); th.textContent = r[0];
+        var td = document.createElement('td'); td.textContent = r[1];
+        tr.appendChild(th); tr.appendChild(td); tb.appendChild(tr);
+      });
+      $('action-msg').textContent = '';
+
+      $('quote-layout').hidden = true;
+      $('results').hidden = false;
+      $('results-title').focus();
+      $('results').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    document.querySelectorAll('.quick-actions .btn').forEach(function (b) {
+      b.addEventListener('click', function () { $('action-msg').textContent = '✓ ' + b.dataset.action + ' (Demo: nothing was sent.)'; });
+    });
+
+    $('restart').addEventListener('click', function () {
+      form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
+      photos = [];
+      renderThumbs();
+      updateEstimate();
+      $('results').hidden = true;
+      $('quote-layout').hidden = false;
+      $('quote').scrollIntoView();
+      form.querySelector('h2').setAttribute('tabindex', '-1');
+      form.querySelector('h2').focus();
+    });
+  })();
+  </script>
+</body>
+</html>

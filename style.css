@@ -294,6 +294,11 @@ select:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft
 #demos .card::before { content: ""; position: absolute; inset: 0 0 auto; height: 34px; background: radial-gradient(circle, rgba(21, 33, 31, .22) 4px, transparent 5px) 12px 50% / 12px 12px no-repeat, radial-gradient(circle, rgba(21, 33, 31, .22) 4px, transparent 5px) 30px 50% / 12px 12px no-repeat, radial-gradient(circle, rgba(21, 33, 31, .22) 4px, transparent 5px) 48px 50% / 12px 12px no-repeat, #eef2f7; border-bottom: 1px solid var(--line); }
 #demos .card::after { content: "Live demo"; position: absolute; top: 8px; right: 14px; font-size: .74rem; font-weight: 700; color: var(--accent-dark); letter-spacing: .02em; }
 #demos .demo-link:hover { box-shadow: var(--shadow); }
+#demos .cards { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+#demos .card { padding-left: 24px; padding-right: 24px; }
+#demos .card h3 { font-size: 1.3rem; }
+@media (max-width: 1100px) { #demos .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { #demos .cards { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .demo-link { transition: none; } }
 
 /* ---------- Process strip ---------- */
