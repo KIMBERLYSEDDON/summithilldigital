@@ -271,3 +271,13 @@ footer .made { font: 400 1.25rem/1.7 var(--fun); padding-top: 10px; }
 }
 .bar-end, .menu { flex: none; }
 @media (max-width: 400px) { .logo .mark { width: 30px; height: 30px; } .logo span { font-size: .95rem; } .bar .btn.small { padding: 0 12px; } .menu summary { padding: 0 12px; } .bar-end { gap: 8px; } }
+
+/* Wide demo card */
+@media (min-width: 821px) {
+  .demo.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: 28px; padding-bottom: 14px; }
+  .demo.feature svg.pic { grid-row: 1 / -1; margin: 0; height: 100%; }
+  .demo.feature > :not(svg) { grid-column: 2; }
+  .demo.feature small { align-self: end; }
+  .demo.feature b { justify-self: start; align-self: start; margin-top: 0; }
+}
+.demo.feature h3 { font-size: 1.7rem; }
