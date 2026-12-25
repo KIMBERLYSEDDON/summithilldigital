@@ -209,3 +209,63 @@ footer .made { font: 400 1.25rem/1.7 var(--fun); padding-top: 10px; }
 .deco { position: absolute; height: auto; pointer-events: none; }
 @media (max-width: 860px) { .fix .deco, .words .deco, .contact .deco { display: none; } .price .deco { scale: .8; } }
 .about .signoff { font-size: clamp(1.55rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+
+
+/* ---------- Inside pages: blog, articles, demos, automation, thank you ---------- */
+.links a[aria-current], .menu a[aria-current] { text-decoration: underline 3px var(--blue); text-underline-offset: 7px; }
+.hero.page { padding: clamp(44px, 6vw, 84px) 0 clamp(150px, 16vw, 230px); }
+.hero.page:not(.with-art) .wrap { display: block; }
+.hero.page:not(.with-art) .wrap > div { max-width: 820px; }
+.hero.page h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+.hero.page p.lead { margin-bottom: 0; }
+.hero.with-art p.lead { margin-bottom: 32px; }
+.hero.page .hills { height: clamp(120px, 14vw, 200px); }
+.hero.page .art { min-height: 460px; }
+.offline h2 { text-wrap: nowrap; }
+.list, .after-hero { padding-top: clamp(28px, 4vw, 48px); }
+
+.article { display: flex; flex-direction: column; padding: 14px 14px 28px; background: #fff; border-radius: var(--r); text-decoration: none; box-shadow: 0 6px 24px rgba(91, 58, 160, .1); transition: transform .25s, box-shadow .25s; }
+.article:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.article > :not(.tile) { margin-inline: 14px; }
+.article .tile { display: grid; place-items: center; height: 150px; margin-bottom: 22px; border-radius: 22px; background: var(--c); }
+.article .tile .star { width: 72px; height: 72px; color: #fff; }
+.article h2 { margin-block: 6px 12px; font-size: 1.5rem; line-height: 1.15; }
+.article p { margin-bottom: 18px; color: var(--soft); }
+.article small { font-size: .98rem; font-weight: 500; color: var(--soft); }
+.article b { margin-top: auto; padding-top: 16px; font-weight: 600; text-decoration: underline 2px var(--blue); text-underline-offset: 5px; }
+
+.demo-list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.demo h2 { margin-block: 4px 10px; font-size: 1.7rem; }
+.demo ul { margin-bottom: 20px; }
+.demo li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 4px 0; }
+.demo li .star { width: 16px; height: 16px; margin-top: 6px; color: var(--blue); }
+
+.back { display: inline-block; margin-bottom: 22px; font-weight: 600; text-decoration: underline 2px var(--blue); text-underline-offset: 5px; }
+.byline { display: flex; align-items: center; gap: 14px; margin-top: 28px; line-height: 1.4; }
+.byline img { width: 54px; height: 54px; border: 3px solid #fff; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+.post { max-width: 720px; margin: 0 auto; padding: clamp(28px, 4vw, 48px) 0 clamp(64px, 9vw, 110px); font-size: 1.15rem; line-height: 1.7; }
+.post .lead { font-size: 1.38rem; line-height: 1.5; }
+.post > p { margin-top: 18px; } .post > p:first-child { margin-top: 0; }
+.post h2 { margin-top: 56px; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.post h3 { margin-top: 32px; font-size: 1.35rem; }
+.post h3 + p { margin-top: 8px; }
+.post > ul, .post > ol { margin-top: 18px; padding-left: 1.4em; }
+.post > ul { list-style: disc; } .post > ol { list-style: decimal; }
+.post li { margin-top: 10px; padding-left: 4px; } .post li::marker { color: #7a4fd6; font-weight: 700; }
+.post strong { font-weight: 600; }
+.post p a:not(.btn), .post li a { font-weight: 600; text-decoration: underline 2px var(--blue); text-underline-offset: 4px; }
+.post-cta { position: relative; margin-top: 60px; padding: clamp(28px, 5vw, 44px); border-radius: var(--r); background: var(--lime); }
+.post-cta h2 { margin-top: 0; padding-right: 60px; }
+.post-cta p { margin: 14px 0 24px; }
+.post-cta > .star { position: absolute; right: 28px; top: 24px; }
+.post > .post-more { margin-top: 36px; }
+
+.end .wrap { grid-template-columns: 300px 1fr; }
+.thanks { min-height: calc(100vh - 76px); }
+.honest { grid-template-columns: 1fr 1fr; } .honest h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); } .honest p { font-size: 1.2rem; }
+@media (max-width: 1100px) { .hero.page:not(.with-art) .deco { display: none; } }
+@media (max-width: 860px) {
+  .hero.with-art .wrap, .end .wrap, .honest, .demo-list { grid-template-columns: 1fr; }
+  .end .photo { width: 220px; margin-inline: 14px; }
+  .end { padding-top: 72px; }
+}

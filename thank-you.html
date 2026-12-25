@@ -7,25 +7,59 @@
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Borel&family=Outfit:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="./lilac.css" />
 </head>
-<body class="thanks-page">
-  <div class="page-bg" aria-hidden="true"></div>
-  <main>
-    <section class="cta">
-      <div class="container">
-        <div class="cta-box">
-          <img class="cta-avatar" src="./assets/kimberly-800.jpg" alt="" width="88" height="88" />
-          <h2>Got it. Thank you! 🎉</h2>
-          <p>Your message is on its way to me, and I'll personally reply soon.</p>
-          <p>Want to skip the back-and-forth? Grab a free 15-minute chat on my calendar now.</p>
-          <div class="hero-actions" style="justify-content: center;">
-            <a class="btn btn-primary" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Pick a time</a>
-            <a class="btn btn-secondary" href="./">Back to the site</a>
-          </div>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 100 100"><path d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/></symbol>
+    <symbol id="puffy" viewBox="0 0 100 100"><path stroke="currentColor" stroke-width="14" stroke-linejoin="round" d="M50 10C54 34 66 46 90 50 66 54 54 66 50 90 46 66 34 54 10 50 34 46 46 34 50 10Z"/></symbol>
+    <symbol id="burst" viewBox="0 0 100 100"><path stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M50.0 0.0L53.4 41.7L69.1 30.9L58.3 46.6L100.0 50.0L58.3 53.4L69.1 69.1L53.4 58.3L50.0 100.0L46.6 58.3L30.9 69.1L41.7 53.4L0.0 50.0L41.7 46.6L30.9 30.9L46.6 41.7Z"/></symbol>
+    <symbol id="slim" viewBox="0 0 100 100"><path d="M50 0C51 39 56 47 82 50 56 53 51 61 50 100 49 61 44 53 18 50 44 47 49 39 50 0Z"/></symbol>
+    <symbol id="five" viewBox="0 0 100 100"><path stroke="currentColor" stroke-width="18" stroke-linejoin="round" transform="translate(0 3)" d="M50.0 12.0L61.8 33.8L86.1 38.3L69.0 56.2L72.3 80.7L50.0 70.0L27.7 80.7L31.0 56.2L13.9 38.3L38.2 33.8Z"/></symbol>
+    <symbol id="trio" viewBox="0 0 100 100"><path transform="translate(0 22) scale(.76)" d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/><path transform="translate(62 0) scale(.38)" d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/><path transform="translate(74 70) scale(.24)" d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/></symbol></svg>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="./" aria-label="Summit Hill Digital home"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s"/></svg><span>Summit Hill Digital</span></a>
+      <nav class="links" aria-label="Main menu">
+        <a href="./#services">Services</a><a href="./automation/">Automation</a><a href="./demo/">Demos</a><a href="./#about">About</a><a href="./#faq">FAQ</a><a href="./blog/">Blog</a>
+      </nav>
+      <div class="bar-end">
+        <a class="btn small" href="https://cal.com/summit-hill-digital-kimberly/15min">Let's chat <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s"/></svg></a>
+        <details class="menu"><summary>Menu</summary>
+          <nav aria-label="Phone menu"><a href="./#services">Services</a><a href="./automation/">Automation</a><a href="./demo/">Demos</a><a href="./#about">About</a><a href="./#faq">FAQ</a><a href="./blog/">Blog</a></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="contact end thanks">
+      <div class="wrap">
+        <figure class="photo"><img src="./assets/kimberly-800.jpg" alt="Kimberly Furrow" width="800" height="1000" /><svg class="star" style="width:58px;color:var(--lime);right:-4px;top:2%" viewBox="0 0 100 100" aria-hidden="true"><use href="#trio"/></svg><svg class="star" style="width:36px;color:var(--blue);left:-10px;bottom:12%" viewBox="0 0 100 100" aria-hidden="true"><use href="#five"/></svg></figure>
+        <div>
+          <h1>Got it. <span class="fun">Thank you!</span></h1>
+          <p class="lead">Your message is on its way to me, and I'll personally reply within one business day. Want to skip the back-and-forth? Grab a free 15-minute chat on my calendar now.</p>
+          <div class="row"><a class="btn" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Pick a time <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s"/></svg></a><a class="btn two" href="./">Back to the site <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s"/></svg></a></div>
         </div>
       </div>
+      <svg class="hills" viewBox="0 0 1440 290" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd3bd"/><stop offset="1" stop-color="#ffbe9f"/></linearGradient><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdcef"/><stop offset="1" stop-color="#ffc4e4"/></linearGradient><linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e6d9ff"/></linearGradient></defs><path fill="url(#h1)" d="M0 110C140 20 300 30 440 130 520 190 580 250 610 290H0Z"/><path fill="url(#h3)" d="M760 290C880 120 1080 50 1240 60 1340 66 1400 90 1440 110V290Z"/><path fill="url(#h2)" d="M300 290C420 170 600 110 760 130 900 148 1010 220 1080 290Z"/><path fill="#2b1b4d" d="M0 262C260 210 480 282 740 268 1010 254 1210 214 1440 254V290H0Z"/></svg>
     </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="made">Made with code, coffee and a little glitter</p>
+      <nav aria-label="Footer"><a href="./">Home</a><a href="./automation/">Automation</a><a href="./demo/">Demos</a><a href="./blog/">Blog</a><a href="https://www.linkedin.com/in/kimberlyseddon/" target="_blank" rel="noopener">LinkedIn</a></nav>
+      <p>© <span id="year"></span> Summit Hill Digital. Designed and built by Kimberly Furrow.</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('.menu nav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+  </script>
 </body>
 </html>

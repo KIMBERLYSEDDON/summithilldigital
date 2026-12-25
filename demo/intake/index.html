@@ -7,13 +7,16 @@
   <meta name="description" content="Demo by Summit Hill Digital: a step-by-step intake form that sends the customer an instant reply and gives the owner a tidy, flagged lead summary." />
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="../demo.css" />
   <style>
-    body { --brand: #6a4bc4; --brand-dark: #47308f; --brand-soft: #ece6fb; --bg: #f8f6fe; }
+    body { --brand: #6a3fd0; --brand-dark: #3a2373; --brand-soft: #e9ddff; --bg: #faf7ff; }
 
     .intake { max-width: 760px; }
     .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; counter-reset: step; }
-    .progress li { counter-increment: step; font-size: .85rem; font-weight: 700; color: #8c86a3; padding-top: 10px; border-top: 5px solid #e2dcf3; }
+    .progress li { counter-increment: step; font-size: .85rem; font-weight: 700; color: #6b6580; padding-top: 10px; border-top: 5px solid #e2dcf3; }
     .progress li::before { content: counter(step) ". "; }
     .progress li.done, .progress li.current { border-top-color: var(--brand); color: var(--brand-dark); }
     .step[hidden] { display: none; }
@@ -64,7 +67,7 @@
 <body>
   <div class="demo-banner">
     <div class="wrap">
-      <span>✨ <strong>Demo:</strong> a fictional mobile dog groomer showing a smart intake form with instant replies, built by Summit Hill Digital.</span>
+      <span><svg class="banner-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/></svg><strong>Demo:</strong> a fictional mobile dog groomer showing a smart intake form with instant replies, built by Summit Hill Digital.</span>
       <span class="banner-links">
         <a href="../">All demos</a>
         <a class="banner-cta" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Want this? Book a free chat</a>

@@ -14,93 +14,85 @@
   <meta property="og:image:alt" content="Summit Hill Digital: websites and automation for small businesses, with a photo of Kimberly Furrow" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="./demo.css" />
-  <style>
-    body { --brand: #b4531f; --brand-dark: #8f3f14; --brand-soft: #fbe6d9; --bg: #fbf7f1; }
-    .shd-header { padding: 18px 0; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
-    .shd-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .shd-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; color: #15211f; }
-    .shd-logo img { width: 48px; height: auto; }
-    .demos-hero { padding: 64px 0 36px; }
-    .demos-hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.045em; margin: 0 0 16px; color: #15211f; max-width: 780px; }
-    .demos-hero p { font-size: 1.15rem; color: #4a5a55; max-width: 640px; margin: 0; }
-    .demo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .demo-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-top: 6px solid var(--c); transition: transform .2s ease, box-shadow .2s ease; }
-    .demo-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.12); }
-    .demo-card .emoji { font-size: 2.4rem; }
-    .demo-card .biz { font-size: .85rem; font-weight: 700; color: var(--c); margin-top: 10px; }
-    .demo-card h2 { font-size: 1.45rem; margin: 4px 0 10px; letter-spacing: -0.02em; }
-    .demo-card p { color: #55605c; margin: 0 0 16px; }
-    .demo-card ul { margin: 0 0 20px; padding-left: 18px; color: #55605c; font-size: .94rem; }
-    .demo-card .go { margin-top: auto; font-weight: 800; color: var(--c); }
-    .cta-strip { margin-top: 56px; padding: 36px; text-align: center; }
-    .cta-strip h2 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -0.03em; }
-    .cta-strip p { margin: 0 auto 20px; color: #55605c; max-width: 560px; }
-    @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } }
-    @media (prefers-reduced-motion: reduce) { .demo-card { transition: none; } }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Borel&family=Outfit:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../lilac.css" />
 </head>
 <body>
-  <header class="shd-header">
-    <div class="wrap">
-      <a class="shd-logo" href="../"><img src="../assets/site-header-logo.png" alt="" width="48" height="48"> Summit Hill Digital</a>
-      <a class="btn" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Book a free chat</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 100 100"><path d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/></symbol>
+    <symbol id="puffy" viewBox="0 0 100 100"><path stroke="currentColor" stroke-width="14" stroke-linejoin="round" d="M50 10C54 34 66 46 90 50 66 54 54 66 50 90 46 66 34 54 10 50 34 46 46 34 50 10Z"/></symbol>
+    <symbol id="burst" viewBox="0 0 100 100"><path stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M50.0 0.0L53.4 41.7L69.1 30.9L58.3 46.6L100.0 50.0L58.3 53.4L69.1 69.1L53.4 58.3L50.0 100.0L46.6 58.3L30.9 69.1L41.7 53.4L0.0 50.0L41.7 46.6L30.9 30.9L46.6 41.7Z"/></symbol>
+    <symbol id="slim" viewBox="0 0 100 100"><path d="M50 0C51 39 56 47 82 50 56 53 51 61 50 100 49 61 44 53 18 50 44 47 49 39 50 0Z"/></symbol>
+    <symbol id="five" viewBox="0 0 100 100"><path stroke="currentColor" stroke-width="18" stroke-linejoin="round" transform="translate(0 3)" d="M50.0 12.0L61.8 33.8L86.1 38.3L69.0 56.2L72.3 80.7L50.0 70.0L27.7 80.7L31.0 56.2L13.9 38.3L38.2 33.8Z"/></symbol>
+    <symbol id="trio" viewBox="0 0 100 100"><path transform="translate(0 22) scale(.76)" d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/><path transform="translate(62 0) scale(.38)" d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/><path transform="translate(74 70) scale(.24)" d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/></symbol></svg>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../" aria-label="Summit Hill Digital home"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s"/></svg><span>Summit Hill Digital</span></a>
+      <nav class="links" aria-label="Main menu">
+        <a href="../#services">Services</a><a href="../automation/">Automation</a><a href="../demo/" aria-current="page">Demos</a><a href="../#about">About</a><a href="../#faq">FAQ</a><a href="../blog/">Blog</a>
+      </nav>
+      <div class="bar-end">
+        <a class="btn small" href="#contact">Let's chat <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s"/></svg></a>
+        <details class="menu"><summary>Menu</summary>
+          <nav aria-label="Phone menu"><a href="../#services">Services</a><a href="../automation/">Automation</a><a href="../demo/" aria-current="page">Demos</a><a href="../#about">About</a><a href="../#faq">FAQ</a><a href="../blog/">Blog</a></nav>
+        </details>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="demos-hero">
-      <h1>See it in action. Click around, it all works.</h1>
-      <p>These are working demos for four made-up small businesses. Each one answers customer questions or captures leads automatically, even at 11pm when you're off the clock.</p>
+  <main id="top">
+    <section class="hero page">
+      <div class="wrap"><div><h1>Click around. It all <span class="fun">works</span>.</h1><p class="lead">These are working demos for four made-up small businesses. Each one answers customer questions or captures leads automatically, even at 11pm when you're off the clock.</p></div><svg class="star deco twinkle" style="width:84px;color:#fff;right:210px;top:20px" viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><svg class="star deco twinkle b" style="width:54px;color:var(--blush);right:70px;top:-14px" viewBox="0 0 100 100" aria-hidden="true"><use href="#puffy"/></svg><svg class="star deco twinkle" style="width:42px;color:var(--lime);right:110px;top:120px" viewBox="0 0 100 100" aria-hidden="true"><use href="#five"/></svg><svg class="star deco twinkle b" style="width:52px;color:var(--blue);right:0;top:86px" viewBox="0 0 100 100" aria-hidden="true"><use href="#slim"/></svg></div>
+      <svg class="hills" viewBox="0 0 1440 290" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd3bd"/><stop offset="1" stop-color="#ffbe9f"/></linearGradient><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdcef"/><stop offset="1" stop-color="#ffc4e4"/></linearGradient><linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e6d9ff"/></linearGradient></defs><path fill="url(#h1)" d="M820 290C940 90 1080 0 1210 10 1330 20 1400 90 1440 130V290Z"/><path fill="url(#h3)" d="M0 130C150 80 330 110 480 190 560 230 620 260 660 290H0Z"/><path fill="url(#h2)" d="M360 290C470 170 640 100 800 120 980 142 1090 210 1180 290Z"/><path fill="#fff" d="M0 262C240 214 470 282 730 268 1000 254 1210 222 1440 256V290H0Z"/></svg>
     </section>
 
-    <section class="demo-grid" aria-label="Demos">
-      <a class="card demo-card" href="./handyman/" style="--c:#1e4e8c">
-        <span class="emoji" aria-hidden="true">📷</span>
-        <span class="biz">Handyman</span>
-        <h2>Photo quote request</h2>
-        <p>Customers snap a photo of the problem and get a ballpark price and an instant text back.</p>
-        <ul><li>Photo upload from any phone</li><li>Ballpark price as they choose</li><li>Owner job card with photos and flags</li></ul>
-        <span class="go">Send a photo →</span>
-      </a>
-      <a class="card demo-card" href="./chat/" style="--c:#8a4b2a">
-        <span class="emoji" aria-hidden="true">💬</span>
-        <span class="biz">Bakery</span>
-        <h2>Chat assistant</h2>
-        <p>Instantly answers the questions you get every day, like “are you open right now?”</p>
-        <ul><li>Live open / closed status</li><li>Hours, menu, custom orders, allergies</li><li>No AI subscription needed</li></ul>
-        <span class="go">Try the chat →</span>
-      </a>
-      <a class="card demo-card" href="./quote/" style="--c:#1f7a6d">
-        <span class="emoji" aria-hidden="true">🧮</span>
-        <span class="biz">House cleaning</span>
-        <h2>Instant quote calculator</h2>
-        <p>Answers “how much?” on the spot, then captures the lead so you can follow up.</p>
-        <ul><li>Price updates as they click</li><li>Recurring discounts and add-ons</li><li>“Email me this quote” lead capture</li></ul>
-        <span class="go">Get a quote →</span>
-      </a>
-      <a class="card demo-card" href="./intake/" style="--c:#6a4bc4">
-        <span class="emoji" aria-hidden="true">🐾</span>
-        <span class="biz">Mobile dog groomer</span>
-        <h2>Smart intake + auto-reply</h2>
-        <p>A friendly step-by-step form that sends an instant reply and hands you a tidy, flagged summary.</p>
-        <ul><li>Personalized confirmation email</li><li>Owner summary with auto-flags</li><li>No missed details or copy-paste</li></ul>
-        <span class="go">Request a groom →</span>
-      </a>
+    <section class="list">
+      <div class="wrap demo-list">
+        <a class="demo" href="./handyman/">
+          <svg class="pic" viewBox="0 0 260 170" aria-hidden="true"><rect width="260" height="170" fill="#ffbe9f"/><rect x="62" y="52" width="136" height="88" rx="22" fill="#fff"/><rect x="104" y="36" width="52" height="28" rx="12" fill="#fff"/><circle cx="130" cy="97" r="31" fill="#c9adff"/><circle cx="130" cy="97" r="17" fill="#2b1b4d"/><circle cx="123" cy="90" r="5" fill="#fff"/><svg x="196" y="22" width="40" height="40"><use href="#burst" fill="#ddff8f" color="#ddff8f"/></svg></svg>
+          <small>Handyman</small><h2>Photo quote request</h2><p>Customers snap a photo of the problem and get a ballpark price and an instant text back.</p>
+          <ul><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg>Photo upload from any phone</li><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg>Ballpark price as they choose</li><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg>Owner job card with photos and flags</li></ul><b>Send a photo</b></a>
+        <a class="demo" href="./chat/">
+          <svg class="pic" viewBox="0 0 260 170" aria-hidden="true"><rect width="260" height="170" fill="#ffc4e4"/><path d="M58 34h104a20 20 0 0 1 20 20v26a20 20 0 0 1-20 20H86l-24 20V100h-4a20 20 0 0 1-20-20V54a20 20 0 0 1 20-20Z" fill="#fff"/><g fill="#2b1b4d"><circle cx="86" cy="67" r="6"/><circle cx="110" cy="67" r="6"/><circle cx="134" cy="67" r="6"/></g><rect x="128" y="112" width="98" height="38" rx="19" fill="#3d97ff"/><svg x="200" y="26" width="36" height="36"><use href="#puffy" fill="#fff" color="#fff"/></svg></svg>
+          <small>Bakery</small><h2>Chat assistant</h2><p>Instantly answers the questions you get every day, like “are you open right now?”</p>
+          <ul><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#puffy"/></svg>Live open or closed status</li><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#puffy"/></svg>Hours, menu, custom orders, allergies</li><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#puffy"/></svg>No AI subscription needed</li></ul><b>Try the chat</b></a>
+        <a class="demo" href="./quote/">
+          <svg class="pic" viewBox="0 0 260 170" aria-hidden="true"><rect width="260" height="170" fill="#ddff8f"/><rect x="82" y="22" width="96" height="128" rx="20" fill="#fff"/><rect x="96" y="36" width="68" height="28" rx="9" fill="#2b1b4d"/><g fill="#c9adff"><rect x="96" y="76" width="18" height="18" rx="6"/><rect x="121" y="76" width="18" height="18" rx="6"/><rect x="96" y="100" width="18" height="18" rx="6"/><rect x="121" y="100" width="18" height="18" rx="6"/><rect x="96" y="124" width="43" height="16" rx="6"/></g><rect x="146" y="76" width="18" height="64" rx="8" fill="#3d97ff"/><svg x="30" y="30" width="38" height="38"><use href="#five" fill="#fff" color="#fff"/></svg></svg>
+          <small>House cleaning</small><h2>Instant quote calculator</h2><p>Answers “how much?” on the spot, then captures the lead so you can follow up.</p>
+          <ul><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#five"/></svg>Price updates as they click</li><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#five"/></svg>Recurring discounts and add-ons</li><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#five"/></svg>“Email me this quote” lead capture</li></ul><b>Get a quote</b></a>
+        <a class="demo" href="./intake/">
+          <svg class="pic" viewBox="0 0 260 170" aria-hidden="true"><rect width="260" height="170" fill="#c9adff"/><g fill="#fff"><ellipse cx="130" cy="112" rx="38" ry="31"/><ellipse cx="78" cy="82" rx="15" ry="20" transform="rotate(-24 78 82)"/><ellipse cx="110" cy="54" rx="15" ry="21" transform="rotate(-8 110 54)"/><ellipse cx="150" cy="54" rx="15" ry="21" transform="rotate(8 150 54)"/><ellipse cx="182" cy="82" rx="15" ry="20" transform="rotate(24 182 82)"/></g><svg x="204" y="20" width="36" height="36"><use href="#trio" fill="#ddff8f" color="#ddff8f"/></svg></svg>
+          <small>Mobile dog groomer</small><h2>Smart intake and auto-reply</h2><p>A friendly step-by-step form that sends an instant reply and hands you a tidy, flagged summary.</p>
+          <ul><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#trio"/></svg>Personalized confirmation email</li><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#trio"/></svg>Owner summary with auto-flags</li><li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#trio"/></svg>No missed details or copy-paste</li></ul><b>Request a groom</b></a>
+      </div>
     </section>
 
-    <section class="card cta-strip">
-      <h2>Want one of these on your site?</h2>
-      <p>Every business is different, so I'll set it up around your hours, services and prices. Let's talk about what would save you the most time.</p>
-      <a class="btn" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Book a free 15-minute chat</a>
+    <section class="contact end" id="contact">
+      <div class="wrap">
+        <figure class="photo"><img src="../assets/kimberly-800.jpg" alt="Kimberly Furrow" width="800" height="1000" loading="lazy" /><svg class="star" style="width:58px;color:var(--lime);right:-4px;top:2%" viewBox="0 0 100 100" aria-hidden="true"><use href="#trio"/></svg><svg class="star" style="width:36px;color:var(--blue);left:-10px;bottom:12%" viewBox="0 0 100 100" aria-hidden="true"><use href="#five"/></svg></figure>
+        <div>
+          <h2>Want one of these on <span class="fun">your</span> site?</h2>
+          <p class="lead">Every business is different, so I'll set it up around your hours, services and prices. Let's talk about what would save you the most time.</p>
+          <a class="btn" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Pick a time on my calendar <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s"/></svg></a>
+        </div>
+      </div>
+      <svg class="hills" viewBox="0 0 1440 290" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#h1)" d="M0 110C140 20 300 30 440 130 520 190 580 250 610 290H0Z"/><path fill="url(#h3)" d="M760 290C880 120 1080 50 1240 60 1340 66 1400 90 1440 110V290Z"/><path fill="url(#h2)" d="M300 290C420 170 600 110 760 130 900 148 1010 220 1080 290Z"/><path fill="#2b1b4d" d="M0 262C260 210 480 282 740 268 1010 254 1210 214 1440 254V290H0Z"/></svg>
     </section>
   </main>
 
-  <footer class="biz-footer" style="background:#14173a">
+  <footer>
     <div class="wrap">
-      <span>© Summit Hill Digital. All businesses in these demos are fictional.</span>
-      <span><a href="../">Back to Summit Hill Digital</a></span>
+      <p class="made">Made with code, coffee and a little glitter</p>
+      <nav aria-label="Footer"><a href="../">Home</a><a href="../automation/">Automation</a><a href="../demo/">Demos</a><a href="../blog/">Blog</a><a href="https://www.linkedin.com/in/kimberlyseddon/" target="_blank" rel="noopener">LinkedIn</a></nav>
+      <p>© <span id="year"></span> Summit Hill Digital. Designed and built by Kimberly Furrow.</p>
     </div>
   </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('.menu nav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+  </script>
 </body>
 </html>
