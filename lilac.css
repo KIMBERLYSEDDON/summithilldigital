@@ -32,7 +32,7 @@ section { position: relative; padding: clamp(64px, 9vw, 116px) 0; }
 header { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; text-decoration: none; line-height: 1.15; }
-.logo .star { width: 26px; height: 26px; color: var(--blue); }
+.logo .mark { width: 40px; height: 40px; flex: none; }
 .links { display: flex; gap: 28px; font-weight: 500; }
 .links a, .menu a { text-decoration: none; }
 .links a:hover { text-decoration: underline 3px var(--blue); text-underline-offset: 7px; }
@@ -202,7 +202,7 @@ footer .made { font: 400 1.25rem/1.7 var(--fun); padding-top: 10px; }
 @media (max-width: 1040px) { .gripes { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .gripes { grid-template-columns: 1fr; } .gripes q { min-height: 0; } }
 .btn.small { white-space: nowrap; }
-@media (max-width: 560px) { .offline { padding: 22px; } .offline h2 { font-size: 1.22rem; white-space: nowrap; } .logo { gap: 7px; } .logo .star { width: 22px; height: 22px; } }
+@media (max-width: 560px) { .offline { padding: 22px; } .offline h2 { font-size: 1.22rem; white-space: nowrap; } .logo { gap: 7px; } .logo .mark { width: 34px; height: 34px; } }
 
 /* Loose sparkles. Shapes: s, puffy, burst, slim, five, trio (top of index.html) */
 .wrap, .price { position: relative; }
@@ -269,3 +269,5 @@ footer .made { font: 400 1.25rem/1.7 var(--fun); padding-top: 10px; }
   .end .photo { width: 220px; margin-inline: 14px; }
   .end { padding-top: 72px; }
 }
+.bar-end, .menu { flex: none; }
+@media (max-width: 400px) { .logo .mark { width: 30px; height: 30px; } .logo span { font-size: .95rem; } .bar .btn.small { padding: 0 12px; } .menu summary { padding: 0 12px; } .bar-end { gap: 8px; } }
