@@ -254,6 +254,9 @@ footer .made { font: 400 1.25rem/1.7 var(--fun); padding-top: 10px; }
 .post li { margin-top: 10px; padding-left: 4px; } .post li::marker { color: #7a4fd6; font-weight: 700; }
 .post strong { font-weight: 600; }
 .post p a:not(.btn), .post li a { font-weight: 600; text-decoration: underline 2px var(--blue); text-underline-offset: 4px; }
+.versus { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 26px; }
+.versus > div { padding: 26px 26px 28px; border-radius: var(--r); background: var(--lilac); } .versus > div + div { background: var(--lime); }
+.versus h3 { margin-top: 0; } .versus ul { margin-top: 10px; padding-left: 1.2em; list-style: disc; font-size: 1.05rem; line-height: 1.5; } .versus li::marker { color: var(--ink); }
 .post-cta { position: relative; margin-top: 60px; padding: clamp(28px, 5vw, 44px); border-radius: var(--r); background: var(--lime); }
 .post-cta h2 { margin-top: 0; padding-right: 60px; }
 .post-cta p { margin: 14px 0 24px; }
