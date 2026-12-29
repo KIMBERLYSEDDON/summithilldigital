@@ -178,7 +178,7 @@ footer .made { font: 400 1.25rem/1.7 var(--fun); padding-top: 10px; }
   .hero .wrap, .price, .about .wrap, .faq .wrap, .contact .wrap { grid-template-columns: 1fr; }
   .grid3 { grid-template-columns: 1fr; }
   .art { min-height: 480px; margin-inline: 6px; }
-  .photo { max-width: 400px; margin: 10px auto 24px; }
+  .photo { width: 100%; max-width: 400px; margin: 10px auto 24px; }
   .faq .wrap { gap: 20px; }
 }
 @media (max-width: 560px) {
