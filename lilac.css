@@ -284,3 +284,9 @@ footer .made { font: 400 1.25rem/1.7 var(--fun); padding-top: 10px; }
   .demo.feature b { justify-self: start; align-self: start; margin-top: 0; }
 }
 .demo.feature h3 { font-size: 1.7rem; }
+
+/* Shopify page: package cards */
+.pack .cost { margin: 10px 0 14px; }
+.pack .cost strong { display: block; font-size: clamp(2.4rem, 4.2vw, 3.3rem); line-height: 1.1; letter-spacing: -.03em; }
+.pack-note { margin-top: 28px; padding: 24px 34px; border-radius: var(--r); background: #fff; font-size: 1.15rem; }
+.day .more { margin: 18px 0 0; }
