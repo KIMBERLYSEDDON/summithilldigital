@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Welcome | Summit Hill Digital</title>
+<meta name="description" content="Hi, I'm Kimberly! Answer three quick questions and I'll show you right where to go, or book a free 15-minute call." />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://www.summithilldigital.com/welcome/" />
+<meta name="theme-color" content="#0b1140" />
+<meta property="og:title" content="Oh, hi! Welcome to Summit Hill Digital" />
+<meta property="og:description" content="Hi, I'm Kimberly! Answer three quick questions and I'll show you right where to go, or book a free 15-minute call." />
+<meta property="og:image" content="https://www.summithilldigital.com/assets/og-image.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Borel&family=Outfit:wght@400;500;600;700&display=swap" />
+<style>
+/* Same names and values as lilac.css, plus the night colors for this page */
+:root {
+  --lilac: #c9adff; --cloud: #f7f2ff; --blush: #ffc4e4; --peach: #ffbe9f; --blue: #3d97ff;
+  --lime: #ddff8f; --ink: #2b1b4d; --soft: #574873; --navy: #0b1140;
+  --candy: linear-gradient(100deg, var(--lilac), var(--blush));
+  --fun: "Borel", "Brush Script MT", cursive;
+  --ease: cubic-bezier(.22, .8, .3, 1);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { height: 100%; background: var(--navy); -webkit-text-size-adjust: 100%; }
+body { color-scheme: light; margin: 0; min-height: 100%; background: var(--navy); color: #fff; font: 400 1.06rem/1.5 "Outfit", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+h1, h2, p, ul { margin: 0; }
+h1 { font-size: clamp(2rem, 8.4vw, 3.1rem); line-height: 1.08; letter-spacing: -.025em; font-weight: 700; text-wrap: balance; }
+h1:focus { outline: none; }
+.fun { font-family: var(--fun); font-weight: 400; font-size: 1.05em; line-height: 0; letter-spacing: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.dawn :focus-visible { outline-color: var(--ink); }
+
+/* Sky: four stacked skies, each fading in over the last, so it stays smooth on phones */
+.sky, .sky i, #stars, #magic { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; }
+.sky i { opacity: 0; transition: opacity 1.6s ease; }
+.sky .s0 { opacity: 1; background: linear-gradient(#0b1140, #10174c 60%, #1a1d5c); }
+.sky .s1 { background: linear-gradient(#0b1140, #1f2169 38%, #6650bd 72%, #c9adff); }
+.sky .s2 { background: linear-gradient(#131850, #35308a 40%, #8a6fdc 72%, #e0c6ff); }
+.sky .s3 { background: linear-gradient(#c9adff, #dfcbff 34%, #ffd0e9 72%, #ffd8c4); }
+[data-sky="1"] .s1, [data-sky="2"] .s1, [data-sky="2"] .s2, [data-sky="3"] .s2, [data-sky="3"] .s3 { opacity: 1; }
+#stars { pointer-events: none; }
+#magic { pointer-events: none; z-index: 9; }
+.hills { position: fixed; left: 0; bottom: 0; width: 100%; height: 25vh; }
+.hills path { transition: fill 1.6s ease; }
+.far { fill: #43399a; } .near { fill: #151a52; }
+[data-sky="0"] .far { fill: #1f2263; }
+.dawn .far { fill: #ffe3f2; } .dawn .near { fill: #fff; }
+
+/* Page frame */
+.page { position: relative; z-index: 2; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; width: min(600px, 100%); margin-inline: auto; padding: 0 20px; transition: color 1s ease; }
+.dawn .page { color: var(--ink); }
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
+.logo { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 700; text-decoration: none; }
+.logo svg { width: 32px; height: 32px; }
+.icon { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.icon svg { width: 22px; height: 22px; fill: currentColor; }
+.icon .off { display: none; } .icon[aria-pressed=true] .on { display: none; } .icon[aria-pressed=true] .off { display: block; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 6px 0 22px; }
+.step { display: grid; gap: 18px; transition: opacity .28s ease, transform .28s ease; }
+.step.go { opacity: 0; transform: translateY(-14px); }
+.step > *, .opts > * { animation: rise .7s var(--ease) both; animation-delay: calc(var(--n, 0) * 70ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+/* Welcome */
+.hello { text-align: center; justify-items: center; gap: 20px; }
+.hello > * { animation-duration: 1.1s; animation-delay: calc(.25s + var(--n, 0) * 160ms); }
+.hello h1 { font-size: clamp(2.5rem, 11vw, 3.7rem); }
+.hello h1 .fun { display: inline-block; line-height: 1; margin-bottom: -.42em; font-size: 1.12em; }
+.hello p { max-width: 21em; font-size: 1.16rem; text-wrap: balance; }
+.face { position: relative; width: 128px; height: 128px; }
+.face img { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #fff; object-fit: cover; }
+.face svg { position: absolute; fill: #fff; animation: twinkle 3.4s ease-in-out infinite alternate; }
+.face svg:nth-of-type(1) { width: 44px; right: -20px; top: -6px; fill: var(--blush); }
+@keyframes twinkle { from { transform: scale(.72) rotate(-10deg); opacity: .65; } to { transform: scale(1.06) rotate(8deg); opacity: 1; } }
+
+/* Progress: the logo lights up one star per answer */
+.peak { display: flex; justify-content: center; }
+.peak svg { width: 92px; height: 92px; overflow: visible; }
+.peak .ghost { fill: rgba(255, 255, 255, .16); }
+.peak .lit { opacity: 0; transform: scale(.2) rotate(-50deg); transform-box: fill-box; transform-origin: center; transition: transform .8s cubic-bezier(.3, 1.5, .5, 1), opacity .35s; }
+.peak .lit.on { opacity: 1; transform: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.step.ask, .step.end { text-align: center; gap: 24px; }
+
+/* Buttons and answers */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 32px; border: 3px solid #fff; border-radius: 99px; background: var(--candy); color: var(--ink); font-weight: 600; font-size: 1.12rem; text-decoration: none; text-align: center; transition: transform .2s; }
+.btn svg { width: 17px; height: 17px; fill: #fff; flex: none; }
+.btn:active, .opt:active { transform: scale(.975); }
+.opts { display: grid; gap: 12px; width: min(400px, 100%); margin-inline: auto; padding: 0; list-style: none; }
+.opt { width: 100%; min-height: 54px; padding: 8px 20px; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 500; font-size: 1.1rem; line-height: 1.25; transition: transform .2s, background .25s; }
+.opt.picked { background: var(--lime); }
+@media (hover: hover) { .btn:hover { background: var(--lime); transform: translateY(-2px); } .opt:hover { transform: translateY(-2px); } }
+
+/* Where I'd start */
+.end { justify-items: center; }
+.end h1 { max-width: 11em; }
+.end .say { max-width: 24em; text-wrap: balance; font-size: 1.14rem; }
+.deal { font-weight: 600; } .more { text-underline-offset: 5px; text-decoration-thickness: 1.5px; white-space: nowrap; }
+.do { display: grid; gap: 12px; width: min(400px, 100%); }
+.do .btn { padding: 0 18px; }
+.btn.two { background: none; border: 2px solid var(--ink); }
+.quiet, summary, .dock a { display: inline-grid; place-items: center; min-height: 44px; padding: 0 6px; border: 0; background: none; font-weight: 500; font-size: 1rem; text-decoration: underline 1.5px; text-underline-offset: 5px; cursor: pointer; }
+details { width: min(400px, 100%); }
+summary { list-style: none; } summary::-webkit-details-marker { display: none; }
+form { display: grid; gap: 14px; margin-top: 8px; padding: 24px; border-radius: 28px; background: #fff; text-align: left; }
+label { display: grid; gap: 5px; font-weight: 500; }
+input, textarea { width: 100%; min-height: 50px; padding: 12px 16px; border: 2px solid #8d78b8; border-radius: 18px; background: #fff; color: var(--ink); font: inherit; }
+.small { font-size: .98rem; color: var(--soft); }
+
+/* Always there: the homepage or a call */
+.dock { display: flex; justify-content: center; gap: 26px; min-height: 60px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+@media (max-height: 740px) { .step.ask { gap: 16px; } .opts { gap: 9px; } .opt { min-height: 50px; } .peak svg { width: 70px; height: 70px; } }
+@media (max-height: 610px) { .top { min-height: 46px; } main { padding: 0 0 4px; } .step.ask { gap: 10px; } .step.end { gap: 16px; } .hello { gap: 14px; } .face { width: 104px; height: 104px; } .opts { gap: 7px; } .opt { min-height: 46px; } .peak svg { width: 50px; height: 50px; } .dock { min-height: 50px; } h1 { font-size: 1.9rem; } }
+.still *, .still *::before { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body data-sky="0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="10" y1="30" x2="40" y2="86"><stop stop-color="#a6ee3f"/><stop offset=".5" stop-color="#2fd49a"/><stop offset="1" stop-color="#2f8cff"/></linearGradient>
+  <linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="30" y1="10" x2="70" y2="92"><stop stop-color="#4a7dff"/><stop offset=".5" stop-color="#8a4dff"/><stop offset="1" stop-color="#ff5fae"/></linearGradient>
+  <linearGradient id="gc" gradientUnits="userSpaceOnUse" x1="62" y1="36" x2="92" y2="86"><stop stop-color="#ff5fae"/><stop offset=".5" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffc24d"/></linearGradient>
+  <path id="pa" d="M25 26C27.8 51.2 33 62.12 45 68C33 70.52 27.8 75.2 25 86C22.2 75.2 17 70.52 5 68C17 62.12 22.2 51.2 25 26Z"/>
+  <path id="pb" d="M50 7C53.5 43.6 60 59.46 75 68C60 71.5 53.5 78 50 93C46.5 78 40 71.5 25 68C40 59.46 46.5 43.6 50 7Z"/>
+  <path id="pc" d="M75 34C77.8 54.4 83 63.24 95 68C83 70.52 77.8 75.2 75 86C72.2 75.2 67 70.52 55 68C67 63.24 72.2 54.4 75 34Z"/>
+  <symbol id="s" viewBox="0 0 100 100"><path d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/></symbol></defs></svg>
+
+<div class="sky" aria-hidden="true"><i class="s0"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<svg class="hills" viewBox="0 0 1440 290" preserveAspectRatio="none" aria-hidden="true">
+  <path class="far" d="M700 290C860 90 1060 0 1210 10 1330 20 1400 90 1440 130V290Z"/>
+  <path class="near" d="M0 130C260 40 480 90 760 150 1040 200 1240 170 1440 130V290H0Z"/>
+</svg>
+<canvas id="magic" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="top">
+    <a class="logo" id="name" href="../"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke-width="8" stroke-linejoin="round"><use href="#pa" fill="url(#ga)" stroke="url(#ga)"/><use href="#pc" fill="url(#gc)" stroke="url(#gc)"/><use href="#pb" fill="url(#gb)" stroke="url(#gb)"/></g></svg>Summit Hill Digital</a>
+    <button class="icon" id="back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5L8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="icon" id="pause" type="button" aria-pressed="false" aria-label="Pause the sparkles"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+  </header>
+  <main id="main">
+    <div class="step hello" id="hello">
+      <div class="face" style="--n:0"><img src="kimberly-264.jpg" alt="Kimberly Furrow, smiling outdoors" width="128" height="128" /><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s"/></svg></div>
+      <h1 tabindex="-1" style="--n:1"><span class="fun">Oh, hi!</span><br />I'm Kimberly.</h1>
+      <p style="--n:2">Three quick taps, and I'll show you right where to go.</p>
+      <button class="btn" id="start" type="button" style="--n:3">Show me around</button>
+      <noscript><p>The guided tour needs JavaScript, but the buttons below work just fine.</p></noscript>
+    </div>
+  </main>
+  <nav class="dock" aria-label="Skip the questions"><a data-to="" href="../">I'll explore on my own</a><a class="cal" href="https://cal.com/summit-hill-digital-kimberly/15min" target="_blank" rel="noopener">Book a free call</a></nav>
+</div>
+
+<script>
+{
+const BASE = '../';       // where the site's pages live, seen from this one
+const PREVIEW = false;   // true only in the preview: the form pretends to send
+const FORM_KEY = '4c6b6d04-cb99-4d91-a9a8-63ac57ffe9b1';    // same form inbox as the rest of the site
+const CAL = 'https://cal.com/summit-hill-digital-kimberly/15min';
+
+/* ---------- Words and links: edit these to change the tour ----------
+   Each goal: [answer, where I'd start, the straight answer, [button, link]] */
+const TOUR = [
+  { pick: 'A new website', ask: "What's the big goal?", goals: [
+    ['Get found by new customers', "Start with being easy to find.", "A free Google listing is usually the first thing a new customer sees, so claim that first. Then give people a website worth clicking on.", ['Set up my Google listing', 'blog/set-up-google-business-profile/']],
+    ['Take bookings or quotes online', "Try one like a customer would.", "Play with a real quote form and see what it sends the owner. The business is made up, but the demo really works.", ['Play with the demos', 'demo/']],
+    ['Look as good as the work I do', "You do great work. Let's show it.", "Every site I make is built from scratch for one business, so yours will feel like you and work beautifully on a phone.", ['See how I can help', '#services']],
+    ['Find out what it costs', "Good question! Here's the number.", "$1,200 for up to five pages and one connected tool, with your first year included. After that, it's $300 a year for hosting and upkeep.", ['See the prices', '#pricing']] ] },
+  { pick: 'Fixing up my website', ask: "What's bugging you most?", goals: [
+    ["People can't find it", "Let's get you found.", "Your Google listing and a few clear facts on your site do a lot of the work. I wrote the steps down, and you can do them yourself for free.", ['Set up my Google listing', 'blog/set-up-google-business-profile/']],
+    ["It's slow or feels dated", "It might just need to lose some weight.", "Big images and extra code slow a site down. Here are five easy ways to lighten it, and you may not need a new one at all.", ['Read the five easy fixes', 'blog/is-your-website-wasting-energy/']],
+    ["It's a pain to keep updated", "Your website shouldn't be your second job.", "It really is a lot, and it's not you. See what you can hand off, and what's still worth doing yourself.", ['See what I can take off your plate', 'blog/website-second-job/']],
+    ["I'm not sure it's worth what I pay", "Let's see what you're paying for.", "Sometimes a website builder is the right choice, and I'll say so. Here's how to tell.", ['Compare Wix and custom', 'blog/wix-or-custom-website/']] ] },
+  { pick: 'My Shopify store', ask: "What would help most?", goals: [
+    ['Helping shoppers find and buy', "Answer what your shoppers are wondering.", "In person, you'd answer in two seconds. Your store can do that too, and you don't have to start over.", ['See what shoppers ask', 'shopify/#shoppers']],
+    ['A fresh look', "Same store, fresh look.", "I can redesign your home, collection and product pages on the theme you already have, and your store stays open the whole time.", ['See the Store Refresh', 'shopify/#prices']],
+    ['Someone to take the to-do list', "Hand me the list.", "The Store Tune-up covers up to 15 updates, so you can get back to your products.", ['See the Store Tune-up', 'shopify/#prices']],
+    ["I'm not sure what's wrong", "Start with a Store Check-up.", "For $350, I'll shop your store like a brand-new customer, fix the three quickest things, and give you a plain-English list of the rest.", ['See the Check-up', 'shopify/#prices']] ] },
+  { pick: "A task that's driving me nuts", ask: "Which one?", goals: [
+    ['Typing the same thing all day', "Let it send itself.", "Emails you send over and over can go out on their own, and they'll still sound like you.", ['See what I can fix', 'automation/#gripes']],
+    ['Copying things into spreadsheets', "Let your computer do the copying.", "If you do it the same way every time, there's a good chance it can run without you.", ['See what I can fix', 'automation/#gripes']],
+    ['Chasing quotes and payments', "Let a polite reminder do the chasing.", "A friendly nudge can go out for you, in words you've approved.", ['See what I can fix', 'automation/#gripes']],
+    ['Answering the same questions', "Let your website answer.", "Try the chat assistant I built for a made-up bakery. It knows the hours, the menu and custom orders, day or night.", ['Try the bakery chat', 'demo/chat/']],
+    ['Something else entirely', "Even better. I love a good puzzle.", "Tell me about it, and I'll tell you if I can fix it and what it would cost. If it isn't worth fixing, I'll say so.", ["Tell me what's annoying", 'automation/#contact']] ] },
+  { pick: 'Branding, AI or a plan', ask: "Where should we start?", goals: [
+    ['A look and voice that feel like me', "Let's make it feel like you.", "Your look and your voice should match everywhere people find you. We'll shape it around your business, starting with a chat about what makes it yours.", ['See how I can help', '#services']],
+    ['Showing up when people ask AI', "Help AI find you.", "Here are six simple things that help, and a few you can skip. You can do most of them yourself.", ['Read the six steps', 'blog/show-up-in-ai-search/']],
+    ['Using AI without the headache', "Start with the task you'd love to lose.", "I'll tell you what's worth using, what isn't, and where a simpler fix would do the job.", ['See what can run without you', 'automation/#gripes']],
+    ['Knowing what to do first', "If you only have an hour, start here.", "You don't have to do it all at once. This one walks you through what customers look for and what to fix first.", ['Read the one-hour plan', 'blog/why-digital-presence-matters/']] ] },
+  { pick: 'Just curious', ask: "What sounds fun?", goals: [
+    ['Meeting you', "Hi again! Here's my story.", "Big ideas, strong coffee, and 5+ years of building websites.", ['Meet Kimberly', '#about']],
+    ['Playing with something you made', "Go ahead, click everything.", "The businesses are made up, but the demos really work.", ['Play with the demos', 'demo/']],
+    ['Reading something useful', "Grab a coffee and have a read.", "Short, plain-language reads about getting found, getting booked and getting chosen online.", ['Open the blog', 'blog/']] ] }
+];
+// The January deal shows to people who want a new website, then switches itself off on February 1, 2027
+const dealOn = () => ans[0] === 0 && new Date() < new Date(2027, 1, 1);
+const DEAL_COST = ['Find out what it costs', "It's $500 if you book by January 31.", "That covers up to five pages and one connected tool, with your first year included. My regular price is $1,200, and it's $300 a year after the first year.", ['See the January deal', 'january/']];
+const SOON = ['Right away, please', 'In the next month or two', "No rush, I'm just looking"];
+
+/* ---------- The tour ---------- */
+const $ = q => document.querySelector(q), main = $('#main'), helloHTML = main.innerHTML;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let ans = [], stage = 0, busy = false;     // stage: 0 welcome, 1 to 3 questions, 4 where I'd start
+const goal = () => TOUR[ans[0]].goals[ans[1]];
+const said = () => [ans[0] != null && TOUR[ans[0]].pick, ans[1] != null && goal()[0], ans[2] != null && SOON[ans[2]]].filter(Boolean);
+const calLink = () => said().length ? CAL + '?notes=' + encodeURIComponent('From the welcome tour: ' + said().join(' / ')) : CAL;
+const link = (to, cls, text) => `<a class="${cls}" href="${BASE + to}">${text}</a>`;
+const peak = n => `<svg viewBox="0 0 100 100" aria-hidden="true">
+  ${['a', 'c', 'b'].map(k => `<use class="ghost" href="#p${k}"/>`).join('')}
+  ${['a', 'c', 'b'].map((k, i) => `<use class="lit${i < n ? ' on' : ''}" href="#p${k}" fill="url(#g${k})" stroke="url(#g${k})" stroke-width="6" stroke-linejoin="round"/>`).join('')}</svg>`;
+
+const question = () => {
+  const q = stage === 1 ? 'What brings you here?' : stage === 2 ? TOUR[ans[0]].ask : 'How soon would you like a hand?';
+  const list = stage === 1 ? TOUR.map(t => t.pick) : stage === 2 ? TOUR[ans[0]].goals.map(g => g[0]) : SOON;
+  return `<div class="step ask"><div class="peak">${peak(stage - 1)}</div>
+    <h1 tabindex="-1" style="--n:1"><span class="sr">Question ${stage} of 3: </span>${q}</h1>
+    <ul class="opts">${list.map((t, i) => `<li style="--n:${i + 2}"><button class="opt" type="button" data-i="${i}">${t}</button></li>`).join('')}</ul></div>`;
+};
+const result = () => {
+  const deal = dealOn(), cost = deal && ans[1] === 3, now = ans[2] === 0;
+  const [, head, text, go] = cost ? DEAL_COST : goal();
+  const page = link(go[1], now ? 'btn two' : 'btn', go[0]);
+  const call = `<a class="btn${now ? '' : ' two'}" href="${calLink()}" target="_blank" rel="noopener">Book a free 15-minute call</a>`;
+  return `<div class="step end"><div class="peak">${peak(3)}</div>
+    <h1 tabindex="-1" style="--n:1">${head}</h1>
+    <p class="say" style="--n:2">${text}</p>${deal && !cost ? `
+    <p class="say deal" style="--n:2">Book by January 31 and your website is $500 instead of $1,200. ${link('january/', 'more', 'See the deal')}</p>` : ''}
+    <div class="do" style="--n:3">${now ? call + page : page + call}</div>
+    <details style="--n:4"><summary>Send Kimberly my answers</summary><form id="send">
+      <p>${said().join(', ')}</p>
+      <label>Your name<input id="f-name" name="name" autocomplete="name" required /></label>
+      <label>Email address<input id="f-email" name="email" type="email" autocomplete="email" required /></label>
+      <label>Anything else? (optional)<textarea id="f-note" name="message" rows="3"></textarea></label>
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-label="Leave this empty" />
+      <button class="btn">Send</button>
+      <p class="small" id="sent" role="status">I'll personally reply within one business day.</p></form></details></div>`;
+};
+const draw = quiet => {
+  main.innerHTML = stage === 0 ? helloHTML : stage < 4 ? question() : result();
+  document.body.dataset.sky = [1, 1, 1, 2, 3][stage];
+  document.body.classList.toggle('dawn', stage === 4);
+  $('#name').hidden = stage > 0; $('#back').hidden = !stage;
+  $('.dock .cal').href = calLink(); $('.dock .cal').hidden = stage === 4;   // the last screen has its own call button
+  if (!quiet) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
+  if (stage === 4 && !quiet) setTimeout(() => { const r = $('.peak svg')?.getBoundingClientRect(); if (!r) return; burst(r.left + r.width / 2, r.top + r.height / 2, 20); }, 260);
+};
+// Each step is its own history entry, so the phone's Back button works, even after visiting a page
+const keep = how => { try { history[how]({ tour: { stage, ans } }, ''); } catch (e) {} };
+const move = (to, wait) => {
+  if (busy) return; busy = true;
+  const still = calm.matches;
+  setTimeout(() => { $('.step').classList.add('go'); setTimeout(() => { stage = to; keep('pushState'); draw(); busy = false; }, still ? 0 : 240); }, still ? 0 : wait);
+};
+main.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || busy) return;
+  if (b.id === 'start') { const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 14); ans = []; return move(1, 260); }
+  if (b.dataset.i == null) return;
+  ans = ans.slice(0, stage - 1); ans[stage - 1] = +b.dataset.i;
+  b.classList.add('picked');
+  const lit = main.querySelectorAll('.peak .lit')[stage - 1], from = b.getBoundingClientRect(), to = main.querySelectorAll('.peak .ghost')[stage - 1].getBoundingClientRect();
+  stream(from.left + from.width / 2, from.top + from.height / 2, to.left + to.width / 2, to.top + to.height * .6);
+  setTimeout(() => lit.classList.add('on'), calm.matches ? 0 : 430);
+  move(stage + 1, 980);
+});
+$('#back').addEventListener('click', () => { if (busy) return; if (history.state?.tour) return history.back(); ans.length = Math.max(0, stage - 2); move(stage - 1, 0); });
+addEventListener('popstate', e => { const t = e.state?.tour; if (!t) return; ({ stage, ans } = t); busy = false; draw(); });
+main.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, out = $('#sent'), btn = f.querySelector('.btn');
+  if (PREVIEW) { out.textContent = "This is the preview, so nothing was sent. On your real site, this lands in your inbox."; return; }
+  btn.disabled = true; out.textContent = 'Sending...';
+  try {
+    const d = new FormData(f);
+    d.append('access_key', FORM_KEY); d.append('subject', 'New hello from the QR welcome tour');
+    d.append('tour_answers', said().join(' / '));
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+    if (!r.ok) throw 0;
+    f.innerHTML = '<p role="status"><strong>Got it, thank you!</strong> I\'ll personally reply within one business day.</p>';
+  } catch (err) { btn.disabled = false; out.textContent = "That didn't go through. Please try again, or pick a time on my calendar instead."; }
+});
+
+/* ---------- Glitter ---------- */
+const sky = $('#stars'), mag = $('#magic'), c1 = sky.getContext('2d'), c2 = mag.getContext('2d');
+const dpr = Math.min(devicePixelRatio || 1, 2);
+let W = 0, H = 0, stars = [], bits = [], paused = calm.matches, raf = 0, t0 = performance.now(), clock = 0, last = t0;
+const shape = new Path2D('M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z');
+const sprite = (col, glow) => { const s = document.createElement('canvas'); s.width = s.height = 96; const x = s.getContext('2d');
+  const g = x.createRadialGradient(48, 48, 0, 48, 48, 46); g.addColorStop(0, glow); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 96, 96);
+  x.translate(18, 18); x.scale(.6, .6); x.fillStyle = col; x.fill(shape); return s; };
+const art = [sprite('#fff', 'rgba(255,255,255,.22)'), sprite('#e2d2ff', 'rgba(201,173,255,.28)'), sprite('#ffd9ee', 'rgba(255,196,228,.28)')];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const size = () => {
+  const w = sky.clientWidth, h = sky.clientHeight; if (w === W && h === H) return; W = w; H = h;
+  for (const c of [sky, mag]) { c.width = w * dpr; c.height = h * dpr; c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); }
+  const n = Math.min(90, Math.round(w * h / 7600));
+  stars = Array.from({ length: n }, (_, i) => { const big = i % 12 === 0, fall = i % 4 === 0;
+    return { x: rnd(0, w), y: rnd(0, 1) ** 1.25 * h * .9, r: big ? rnd(12, 19) : rnd(3, 7), a: art[i % 7 === 0 ? 2 : i % 4 === 0 ? 1 : 0], sp: rnd(.35, 1), ph: rnd(0, 6.3), v: fall ? rnd(2, 6) : 0, sway: rnd(4, 14), d: rnd(0, 1.3) }; });
+  paint();
+};
+// Stars dim behind words so they stay easy to read
+let words = [], frame = 0;
+const look = () => { words = [...main.querySelectorAll('h1, p')].map(e => e.getBoundingClientRect()); };
+const paint = () => {
+  if (frame++ % 15 === 0) look();
+  c1.clearRect(0, 0, W, H);
+  for (const s of stars) {
+    const k = calm.matches ? 1 : Math.min(1, Math.max(0, (clock - s.d) / 1.5)), e = 1 - (1 - k) ** 3; if (!k) continue;
+    const tw = .5 + .5 * Math.sin(clock * s.sp + s.ph), y = s.v ? (s.y + clock * s.v) % (H + 40) - 20 : s.y, r = s.r * (.72 + .28 * tw);
+    const x = s.x + Math.sin(clock * .35 + s.ph) * s.sway, top = y - (1 - e) * 130;
+    const near = words.some(w => x > w.left - r && x < w.right + r && top > w.top - r && top < w.bottom + r);
+    s.dim = (s.dim ?? 1) + ((near ? .1 : 1) - (s.dim ?? 1)) * (calm.matches ? 1 : .08);
+    c1.globalAlpha = e * s.dim * (.22 + .78 * tw * tw);
+    c1.drawImage(s.a, x - r, top - r, r * 2, r * 2);
+  }
+};
+const dust = dt => {
+  c2.clearRect(0, 0, W, H);
+  bits = bits.filter(b => (b.t += dt) < b.life);
+  for (const b of bits) { if (b.t < 0) continue; const p = b.t / b.life; let x, y;
+    if (b.to) { const q = p * p * (3 - 2 * p), u = 1 - q; x = u * u * b.x + 2 * u * q * b.cx + q * q * b.to[0]; y = u * u * b.y + 2 * u * q * b.cy + q * q * b.to[1]; c2.globalAlpha = Math.min(1, (1 - p) * 4, p * 8); }
+    else { const q = 1 - (1 - p) ** 3; x = b.x + b.vx * q; y = b.y + b.vy * q + 50 * p * p; c2.globalAlpha = 1 - p * p; }
+    const r = b.r * (1 - p * .4); c2.save(); c2.translate(x, y); c2.rotate(b.rot + p * 2.4); c2.drawImage(b.a, -r, -r, r * 2, r * 2); c2.restore(); }
+};
+const tick = n => {
+  const dt = Math.min(.05, (n - last) / 1000); last = n;
+  if (!paused) { clock += dt; paint(); }
+  const had = bits.length; if (had) dust(dt);
+  raf = !document.hidden && (!paused || bits.length) ? requestAnimationFrame(tick) : 0;
+};
+const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+const burst = (x, y, n) => { if (paused) return; for (let i = 0; i < n; i++) { const a = rnd(0, 6.3), d = rnd(50, 190); bits.push({ x, y, vx: Math.cos(a) * d, vy: Math.sin(a) * d, r: rnd(5, 17), a: art[i % 3], rot: a, t: -rnd(0, .1), life: rnd(.7, 1.4) }); } run(); };
+const stream = (x, y, tx, ty) => { if (paused) return; for (let i = 0; i < 14; i++) bits.push({ x, y, to: [tx, ty], cx: (x + tx) / 2 + rnd(-90, 170), cy: (y + ty) / 2 + rnd(-70, 70), r: rnd(5, 14), a: art[i % 3], rot: rnd(0, 6), t: -i * .024, life: rnd(.5, .7) }); run(); };
+const setPause = v => { paused = v; document.body.classList.toggle('still', v); const b = $('#pause'); b.setAttribute('aria-pressed', v); if (!v) run(); };
+$('#pause').addEventListener('click', () => setPause(!paused));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
+calm.addEventListener('change', () => { setPause(calm.matches); paint(); });
+addEventListener('resize', size);
+
+size(); if (paused) setPause(true); else run();
+const was = history.state?.tour;
+if (was?.stage) { ({ stage, ans } = was); draw(true); }
+else { keep('replaceState'); setTimeout(() => { if (!stage) document.body.dataset.sky = 1; }, calm.matches ? 0 : 350); }
+}
+</script>
+</body>
+</html>
