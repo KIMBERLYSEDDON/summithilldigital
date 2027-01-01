@@ -173,7 +173,7 @@ const TOUR = [
     ['Get found by new customers', "Start with being easy to find.", "A free Google listing is usually the first thing a new customer sees, so claim that first. Then give people a website worth clicking on.", ['Set up my Google listing', 'blog/set-up-google-business-profile/']],
     ['Take bookings or quotes online', "Try one like a customer would.", "Play with a real quote form and see what it sends the owner. The business is made up, but the demo really works.", ['Play with the demos', 'demo/']],
     ['Look as good as the work I do', "You do great work. Let's show it.", "Every site I make is built from scratch for one business, so yours will feel like you and work beautifully on a phone.", ['See how I can help', '#services']],
-    ['Find out what it costs', "Good question! Here's the number.", "$1,200 for up to five pages and one connected tool, with your first year included. After that, it's $300 a year for hosting and upkeep.", ['See the prices', '#pricing']] ] },
+    ['Find out what it costs', "Good question! No surprises here.", "A website covers up to five pages and one connected tool, with your first year of hosting and upkeep included. You'll always know the price before any work starts.", ['See my price list', 'fine-print/#prices']] ] },
   { pick: 'Fixing up my website', ask: "What's bugging you most?", goals: [
     ["People can't find it", "Let's get you found.", "Your Google listing and a few clear facts on your site do a lot of the work. I wrote the steps down, and you can do them yourself for free.", ['Set up my Google listing', 'blog/set-up-google-business-profile/']],
     ["It's slow or feels dated", "It might just need to lose some weight.", "Big images and extra code slow a site down. Here are five easy ways to lighten it, and you may not need a new one at all.", ['Read the five easy fixes', 'blog/is-your-website-wasting-energy/']],
@@ -183,7 +183,7 @@ const TOUR = [
     ['Helping shoppers find and buy', "Answer what your shoppers are wondering.", "In person, you'd answer in two seconds. Your store can do that too, and you don't have to start over.", ['See what shoppers ask', 'shopify/#shoppers']],
     ['A fresh look', "Same store, fresh look.", "I can redesign your home, collection and product pages on the theme you already have, and your store stays open the whole time.", ['See the Store Refresh', 'shopify/#prices']],
     ['Someone to take the to-do list', "Hand me the list.", "The Store Tune-up covers up to 15 updates, so you can get back to your products.", ['See the Store Tune-up', 'shopify/#prices']],
-    ["I'm not sure what's wrong", "Start with a Store Check-up.", "For $350, I'll shop your store like a brand-new customer, fix the three quickest things, and give you a plain-English list of the rest.", ['See the Check-up', 'shopify/#prices']] ] },
+    ["I'm not sure what's wrong", "Start with a Store Check-up.", "I'll shop your store like a brand-new customer, fix the three quickest things, and give you a plain-English list of the rest.", ['See the Check-up', 'shopify/#prices']] ] },
   { pick: "A task that's driving me nuts", ask: "Which one?", goals: [
     ['Typing the same thing all day', "Let it send itself.", "Emails you send over and over can go out on their own, and they'll still sound like you.", ['See what I can fix', 'automation/#gripes']],
     ['Copying things into spreadsheets', "Let your computer do the copying.", "If you do it the same way every time, there's a good chance it can run without you.", ['See what I can fix', 'automation/#gripes']],
@@ -202,7 +202,7 @@ const TOUR = [
 ];
 // The January deal shows to people who want a new website, then switches itself off on February 1, 2027
 const dealOn = () => ans[0] === 0 && new Date() < new Date(2027, 1, 1);
-const DEAL_COST = ['Find out what it costs', "It's $500 if you book by January 31.", "That covers up to five pages and one connected tool, with your first year included. My regular price is $1,200, and it's $300 a year after the first year.", ['See the January deal', 'january/']];
+const DEAL_COST = ['Find out what it costs', "It's $500 if you book by January 31.", "That covers up to five pages and one connected tool, with your first year included. Hosting and upkeep have a yearly price after that, and the deal page has all the details.", ['See the January deal', 'january/']];
 const SOON = ['Right away, please', 'In the next month or two', "No rush, I'm just looking"];
 
 /* ---------- The tour ---------- */
@@ -232,7 +232,7 @@ const result = () => {
   return `<div class="step end"><div class="peak">${peak(3)}</div>
     <h1 tabindex="-1" style="--n:1">${head}</h1>
     <p class="say" style="--n:2">${text}</p>${deal && !cost ? `
-    <p class="say deal" style="--n:2">Book by January 31 and your website is $500 instead of $1,200. ${link('january/', 'more', 'See the deal')}</p>` : ''}
+    <p class="say deal" style="--n:2">Book by January 31 and your website is $500. ${link('january/', 'more', 'See the deal')}</p>` : ''}
     <div class="do" style="--n:3">${now ? call + page : page + call}</div>
     <details style="--n:4"><summary>Send Kimberly my answers</summary><form id="send">
       <p>${said().join(', ')}</p>
